@@ -32,8 +32,8 @@ window.PROJECTS = [
     location: "HSR Layout, Bengaluru",
     type: "Residential · Renovation",
     area: "",
-    year: "",
-    duration: "",
+    year: "2026",
+    duration: "2 months",
     scope: "",
     about: "",
     wide: true,
@@ -134,7 +134,8 @@ window.PROJECTS = [
       "images/project-3/1.jpg",
       "images/project-3/2.jpg",
       "images/project-3/3.jpg",
-      "images/project-3/4.jpg"
+      "images/project-3/4.jpg",
+      "images/project-3/5.jpg"
     ]
   },
 
@@ -147,8 +148,10 @@ window.PROJECTS = [
     duration: "24 months",
     scope: "Design and Consultation",
     about: "Biggest project till date.",
+    label: "Design visualisation",
     cover: "images/project-4/cover.jpg",
     photos: [
+      "images/project-4/6.jpg",
       "images/project-4/1.jpg",
       "images/project-4/2.jpg",
       "images/project-4/3.jpg",
