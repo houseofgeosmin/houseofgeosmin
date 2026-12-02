@@ -1,101 +1,79 @@
 /* ==========================================================
-   HOUSE OF GEOSMIN — behaviour (theme toggle, project pop-up, etc.)
+   HOUSE OF GEOSMIN — behaviour (menu, project cards, pop-up,
+   videos, dusk/day switch, section viewer).
    You rarely need to edit this file.
-   The only thing here you may change: the WhatsApp number below,
-   and the rotating messages in the hero.
+   The only thing here you may change: the WhatsApp number below.
    ========================================================== */
 (function () {
   "use strict";
 
   var WA_NUMBER = "918884942593"; // country code + number, no + or spaces
 
-  // Rotating one-liners under the hero title. Add, remove or change freely.
-  var LINES = [
-    "Bengaluru is building differently, and it's starting right here in HSR Layout.",
-    "Somewhere in HSR Layout, a foundation is being poured the right way.",
-    "Fewer surprises. Cleaner sites. Better buildings. That's the plan.",
-    "The city's skyline is changing, one thoughtful site at a time.",
-    "Less dust, more design. HSR Layout is where we're laying the first brick."
-  ];
-
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var isVideo = function (src) { return /\.mp4$/i.test(src || ""); };
+  var posterOf = function (src) { return src.replace(/\.mp4$/i, "-poster.jpg"); };
 
-  /* ---------- dark / light theme ---------- */
-  var root = document.documentElement;
-  var meta = $('meta[name="theme-color"]');
-  function applyTheme(t) {
-    root.setAttribute("data-theme", t);
-    if (meta) meta.setAttribute("content", t === "dark" ? "#0d0504" : "#fbf6f1");
+  /* ---------- header: turns solid after the hero; mobile menu ---------- */
+  var header = $("#siteHeader");
+  var hero = $(".hero");
+  function onScroll() {
+    var limit = hero ? hero.offsetHeight - 80 : 40;
+    header.classList.toggle("solid", window.scrollY > limit);
   }
-  var saved = null;
-  try { saved = localStorage.getItem("hog-theme"); } catch (e) {}
-  applyTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-  $("#toggle").addEventListener("click", function () {
-    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    applyTheme(next);
-    try { localStorage.setItem("hog-theme", next); } catch (e) {}
-  });
-
-  /* ---------- mobile menu ---------- */
-  var nav = $("nav");
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
   $("#menuBtn").addEventListener("click", function () {
-    var open = nav.classList.toggle("open");
+    var open = header.classList.toggle("open");
     this.setAttribute("aria-expanded", open ? "true" : "false");
+    this.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    document.body.classList.toggle("locked", open);
   });
-  $$(".nav-links a").forEach(function (a) {
-    a.addEventListener("click", function () { nav.classList.remove("open"); });
+  $$("#mainNav a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      header.classList.remove("open");
+      document.body.classList.remove("locked");
+      $("#menuBtn").setAttribute("aria-expanded", "false");
+    });
   });
 
-  /* ---------- rotating hero message ---------- */
-  var tickerText = $("#tickerText");
-  var ticker = $("#ticker");
-  var li = 0;
-  if (tickerText && LINES.length > 1) {
-    setInterval(function () {
-      ticker.classList.add("fade");
-      setTimeout(function () {
-        li = (li + 1) % LINES.length;
-        tickerText.textContent = LINES[li];
-        ticker.classList.remove("fade");
-      }, 600);
-    }, 5500);
-  }
-
-  /* ---------- scroll reveal + number count-up ---------- */
+  /* ---------- scroll reveal (fade up / grow) ---------- */
   var io = null;
   if ("IntersectionObserver" in window) {
     io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         en.target.classList.add("in");
-        if (en.target.hasAttribute("data-count")) countUp(en.target);
         io.unobserve(en.target);
       });
     }, { threshold: 0.12 });
   }
-  function observe(el) {
-    if (io) io.observe(el); else el.classList.add("in");
-  }
-  function countUp(el) {
-    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
-    var suffix = el.getAttribute("data-suffix") || "";
-    if (reduce) { el.textContent = target + suffix; return; }
-    var start = null, dur = 1400;
-    function step(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased) + suffix;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
+  function observe(el) { if (io) io.observe(el); else el.classList.add("in"); }
   $$(".reveal").forEach(observe);
-  $$("[data-count]").forEach(observe);
 
-  /* ---------- helpers: images with a safe placeholder ---------- */
+  /* ---------- videos: load and play only when on screen ---------- */
+  var vio = null;
+  if ("IntersectionObserver" in window) {
+    vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var v = en.target;
+        if (en.isIntersecting) {
+          $$("source[data-src]", v).forEach(function (s) { s.src = s.getAttribute("data-src"); s.removeAttribute("data-src"); v.load(); });
+          if (!reduce) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        } else if (!v.paused) {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.2 });
+  }
+  function watchVideo(v) {
+    if (vio) vio.observe(v);
+    else $$("source[data-src]", v).forEach(function (s) { s.src = s.getAttribute("data-src"); v.load(); });
+  }
+  $$("video.lazyvid").forEach(watchVideo);
+
+  /* ---------- helpers: images and videos with a safe placeholder ---------- */
   var MARK = '<svg class="mark" viewBox="0 300 1240 1180" aria-hidden="true"><use href="#logo-art"/></svg>';
   function placeholder(label) {
     var d = document.createElement("div");
@@ -103,20 +81,33 @@
     d.innerHTML = MARK + "<span>" + (label || "Photo coming soon") + "</span>";
     return d;
   }
-  function makeImg(src, alt) {
+  function makeImg(src, alt, eager) {
     if (!src) return placeholder();
     var img = new Image();
     img.alt = alt || "";
-    img.loading = "lazy";
+    if (!eager) img.loading = "lazy";
     img.decoding = "async";
-    img.onerror = function () {
-      if (img.parentNode) img.parentNode.replaceChild(placeholder(), img);
-    };
+    img.onerror = function () { if (img.parentNode) img.parentNode.replaceChild(placeholder(), img); };
     img.src = src;
     return img;
   }
+  function makeVideo(src, poster, label, lazy) {
+    var v = document.createElement("video");
+    v.muted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+    v.preload = lazy ? "none" : "auto";
+    if (poster) v.poster = poster;
+    if (label) v.setAttribute("aria-label", label);
+    var s = document.createElement("source");
+    s.type = "video/mp4";
+    if (lazy) s.setAttribute("data-src", src); else s.src = src;
+    v.appendChild(s);
+    if (lazy) { v.className = "lazyvid"; watchVideo(v); }
+    else if (!reduce) { v.autoplay = true; }
+    return v;
+  }
 
-  /* ---------- projects grid ---------- */
+  /* ---------- projects grid: an uneven, gallery-like layout ---------- */
   var projects = (window.PROJECTS || []).filter(function (p) { return p && p.name; });
   var grid = $("#pgrid");
 
@@ -126,37 +117,86 @@
     return arr;
   }
 
+  function card(p, i, cls) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "pcard " + cls;
+    b.setAttribute("aria-label", "Open project: " + p.name);
+
+    var media = document.createElement("div");
+    media.className = "pmedia grow-in";
+    if (p.coverVideo) media.appendChild(makeVideo(p.coverVideo, p.cover, p.name, true));
+    else media.appendChild(makeImg(p.cover || photosOf(p).filter(function (x) { return !isVideo(x); })[0], p.name));
+
+    var cap = document.createElement("span");
+    cap.className = "pcap";
+    cap.innerHTML = '<span class="n"></span><span class="m"></span>' + (p.label ? '<span class="l"></span>' : "");
+    $(".n", cap).textContent = p.name;
+    $(".m", cap).textContent = [p.location, p.type].filter(Boolean).join(" · ");
+    if (p.label) $(".l", cap).textContent = p.label;
+
+    b.appendChild(media);
+    b.appendChild(cap);
+    b.addEventListener("click", function () { openProject(i, b); });
+    observe(media);
+    return b;
+  }
+
   if (grid) {
     if (!projects.length) {
-      grid.outerHTML = '<p class="empty">Projects coming soon.</p>';
+      grid.outerHTML = '<p class="say">Projects coming soon.</p>';
     } else {
-      projects.forEach(function (p, i) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "pcard glass reveal";
-        b.setAttribute("aria-label", "Open project: " + p.name);
-
-        var media = document.createElement("div");
-        media.className = "pmedia";
-        media.appendChild(makeImg(p.cover || photosOf(p)[0], p.name));
-
-        var info = document.createElement("div");
-        info.className = "pinfo";
-        var h = document.createElement("h3");
-        h.textContent = p.name;
-        var sub = document.createElement("p");
-        sub.textContent = [p.location, p.type].filter(Boolean).join(" · ");
-        info.appendChild(h);
-        info.appendChild(sub);
-
-        b.appendChild(media);
-        b.appendChild(info);
-        b.addEventListener("click", function () { openProject(i, b); });
-        grid.appendChild(b);
-        observe(b);
-      });
+      // Rows repeat: a pair (big left + small right), a pair (small left + big right), a full-width one.
+      // A project with  wide: true  always gets a full-width row of its own.
+      var pattern = ["pairA", "pairB", "wide"], pi = 0, i = 0;
+      while (i < projects.length) {
+        var row = document.createElement("div");
+        row.className = "prow";
+        var kind = projects[i].wide ? "wide" : pattern[pi++ % pattern.length];
+        if (kind !== "wide" && (i + 1 >= projects.length || projects[i + 1].wide)) kind = "wide";
+        if (kind === "wide") {
+          row.appendChild(card(projects[i], i, "c-wide")); i += 1;
+        } else if (kind === "pairA") {
+          row.appendChild(card(projects[i], i, "c-a"));
+          row.appendChild(card(projects[i + 1], i + 1, "c-b")); i += 2;
+        } else {
+          row.appendChild(card(projects[i], i, "c-c"));
+          row.appendChild(card(projects[i + 1], i + 1, "c-d")); i += 2;
+        }
+        grid.appendChild(row);
+      }
     }
   }
+
+  /* ---------- Rampura: dusk / day switch ---------- */
+  (function () {
+    var box = $("#dayDusk"), dusk = $("#vDusk"), day = $("#vDay"), bD = $("#duskBtn"), bY = $("#dayBtn");
+    if (!box || !dusk || !day) return;
+    function set(isDay) {
+      var from = isDay ? dusk : day, to = isDay ? day : dusk;
+      try { if (from.readyState && to.readyState) to.currentTime = from.currentTime; } catch (e) {}
+      box.classList.toggle("is-day", isDay);
+      bD.classList.toggle("on", !isDay); bY.classList.toggle("on", isDay);
+      bD.setAttribute("aria-pressed", String(!isDay)); bY.setAttribute("aria-pressed", String(isDay));
+    }
+    bD.addEventListener("click", function () { set(false); });
+    bY.addEventListener("click", function () { set(true); });
+  })();
+
+  /* ---------- Anjan: section viewer (changes by itself until clicked) ---------- */
+  (function () {
+    var imgs = $$("#cutStage img"), tabs = $$("#cutTabs button"), note = $("#cutNote");
+    if (!imgs.length || !tabs.length) return;
+    var cur = 0, timer = null;
+    function show(n) {
+      cur = n;
+      imgs.forEach(function (im, k) { im.classList.toggle("on", k === n); });
+      tabs.forEach(function (t, k) { t.classList.toggle("on", k === n); t.setAttribute("aria-pressed", String(k === n)); });
+      if (note) note.textContent = tabs[n].getAttribute("data-note") || "";
+    }
+    tabs.forEach(function (t, k) { t.addEventListener("click", function () { clearInterval(timer); timer = null; show(k); }); });
+    if (!reduce) timer = setInterval(function () { show((cur + 1) % imgs.length); }, 5000);
+  })();
 
   /* ---------- project pop-up ---------- */
   var modal = $("#modal");
@@ -170,23 +210,20 @@
   var cur = 0, photos = [], lastFocus = null, curProject = null;
 
   function showPhoto(n) {
+    imgBox.innerHTML = "";
     if (!photos.length) {
-      imgBox.innerHTML = "";
       imgBox.appendChild(placeholder());
       countEl.hidden = true;
       prevBtn.hidden = nextBtn.hidden = true;
       return;
     }
     cur = (n + photos.length) % photos.length;
-    var el = makeImg(photos[cur], curProject.name + " – photo " + (cur + 1));
-    el.removeAttribute("loading");
-    imgBox.innerHTML = "";
-    imgBox.appendChild(el);
+    var src = photos[cur], label = curProject.name + " – " + (cur + 1) + " of " + photos.length;
+    imgBox.appendChild(isVideo(src) ? makeVideo(src, posterOf(src), label, false) : makeImg(src, label, true));
     countEl.textContent = (cur + 1) + " / " + photos.length;
     countEl.hidden = photos.length < 2;
-    $$("button", thumbs).forEach(function (t, i) { t.classList.toggle("on", i === cur); });
-    var multi = photos.length > 1;
-    prevBtn.hidden = nextBtn.hidden = !multi;
+    $$("button", thumbs).forEach(function (t, k) { t.classList.toggle("on", k === cur); });
+    prevBtn.hidden = nextBtn.hidden = photos.length < 2;
   }
 
   function openProject(i, trigger) {
@@ -195,6 +232,7 @@
     lastFocus = trigger || document.activeElement;
 
     $("#mTitle").textContent = curProject.name;
+    $("#mLabel").textContent = curProject.label || "";
     $("#mAbout").textContent = curProject.about || "";
 
     var facts = $("#mFacts");
@@ -216,8 +254,8 @@
     photos.forEach(function (src, k) {
       var tb = document.createElement("button");
       tb.type = "button";
-      tb.setAttribute("aria-label", "Show photo " + (k + 1));
-      tb.appendChild(makeImg(src, ""));
+      tb.setAttribute("aria-label", (isVideo(src) ? "Play video " : "Show photo ") + (k + 1));
+      tb.appendChild(makeImg(isVideo(src) ? posterOf(src) : src, ""));
       tb.addEventListener("click", function () { showPhoto(k); });
       thumbs.appendChild(tb);
     });
@@ -228,7 +266,6 @@
 
     modal.hidden = false;
     document.body.classList.add("locked");
-    imgBox.innerHTML = "";
     showPhoto(0);
     requestAnimationFrame(function () { modal.classList.add("open"); });
     $(".m-info", modal).scrollTop = 0;
@@ -269,123 +306,6 @@
     if (Math.abs(dx) > 50) showPhoto(cur + (dx < 0 ? 1 : -1));
     sx = null;
   }, { passive: true });
-
-  /* ---------- 3D logo: tilt + planets revolving around it ----------
-     Two calm, tilted orbits with one planet each. When a planet is "in front" (z > 0)
-     it is drawn on the front canvas, otherwise on the back canvas (behind the logo), so
-     it really seems to pass behind and in front of the logo.
-     Tweak the ORBITS list below to change the speed, size or number of planets. */
-  (function () {
-    var stage = $("#logoStage"), cb = $("#orbitBack"), cf = $("#orbitFront"), logo = $("#logo3d");
-    if (!stage || !cb || !cf || !logo) return;
-    var bx = cb.getContext("2d"), fx = cf.getContext("2d");
-    var S = 0, dpr = 1;
-
-    function size() {
-      var r = cb.getBoundingClientRect();
-      S = r.width || 460;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cb.width = cb.height = cf.width = cf.height = Math.round(S * dpr);
-    }
-    size();
-    window.addEventListener("resize", function () { size(); if (reduce) draw(0, 0, 0); });
-
-    // a = orbit size, rx/ry/rz = how it is tilted, w = speed (negative = other way),
-    // size = planet size, step = ring dash length (2 = longer dashes, 3 = dotted look)
-    var ORBITS = [
-      { a: .60, rx: 1.20, ry: .28,  rz: -.35, w: .55,  size: 7,   step: 2 },
-      { a: .46, rx: 1.35, ry: -.70, rz: .85,  w: -.85, size: 4.5, step: 3 }
-    ];
-    var COLORS = {
-      light: { ring: "#a81d0b", planet: ["#ffa57a", "#e0401a", "#7d1206"] },
-      dark:  { ring: "#ff8a5c", planet: ["#ffd9c0", "#ff6a3a", "#8f1808"] }
-    };
-
-    function rot(p, rx, ry, rz) {
-      var x = p[0], y = p[1], z = p[2], c, s, t;
-      c = Math.cos(rz); s = Math.sin(rz); t = x * c - y * s; y = x * s + y * c; x = t;
-      c = Math.cos(rx); s = Math.sin(rx); t = y * c - z * s; z = y * s + z * c; y = t;
-      c = Math.cos(ry); s = Math.sin(ry); t = x * c + z * s; z = -x * s + z * c; x = t;
-      return [x, y, z];
-    }
-    function place(o, t, time, lean) {
-      var p = rot([o.a * Math.cos(t), o.a * Math.sin(t), 0], o.rx + Math.sin(time * .2 + o.a * 9) * .05,
-                  o.ry + lean + Math.sin(time * .3) * .1, o.rz + time * .05 * (o.w > 0 ? 1 : -1));
-      var k = 1 + .3 * p[2];                        // closer = a little bigger
-      return { x: S / 2 + p[0] * (S / 2) * k, y: S / 2 + p[1] * (S / 2) * k, z: p[2], k: k };
-    }
-    function planet(ctx, x, y, R, pal, alpha, glow) {
-      ctx.save();
-      ctx.translate(x, y); ctx.globalAlpha = alpha;
-      var g = ctx.createRadialGradient(-R * .35, -R * .35, R * .1, 0, 0, R);
-      g.addColorStop(0, pal[0]); g.addColorStop(.55, pal[1]); g.addColorStop(1, pal[2]);
-      if (glow) { ctx.shadowColor = pal[1]; ctx.shadowBlur = R * 2.2; }
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(0, 0, R, 0, 6.2832); ctx.fill();
-      ctx.restore();
-    }
-
-    function draw(time, lean) {
-      var dark = root.getAttribute("data-theme") === "dark";
-      var pal = dark ? COLORS.dark : COLORS.light;
-      [bx, fx].forEach(function (c) { c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, S, S); c.lineCap = "round"; });
-      ORBITS.forEach(function (o, n) {
-        // faint dashed ring: the part behind the logo is dimmer than the part in front
-        var N = 120, prev = place(o, 0, time, lean);
-        for (var i = 1; i <= N; i++) {
-          var cur = place(o, i / N * 6.2832, time, lean);
-          if (i % o.step === 0) {
-            var front = (cur.z + prev.z) / 2 > 0, ctx = front ? fx : bx;
-            ctx.globalAlpha = front ? .5 : .22;
-            ctx.strokeStyle = pal.ring; ctx.lineWidth = 1;
-            ctx.beginPath(); ctx.moveTo(prev.x, prev.y); ctx.lineTo(cur.x, cur.y); ctx.stroke();
-          }
-          prev = cur;
-        }
-        // the planet itself
-        var h = place(o, time * o.w + n * 2.1, time, lean), isFront = h.z > 0;
-        var depthAlpha = .55 + .45 * Math.max(0, Math.min(1, (h.z + .6) / 1.2));
-        planet(isFront ? fx : bx, h.x, h.y, o.size * h.k, pal.planet, isFront ? 1 : depthAlpha, dark);
-      });
-    }
-
-    // logo tilt: follows the pointer, and gently sways by itself when nobody is moving it
-    var tx = 0, ty = 0, cx = 0, cy = 0, lastMove = -1e9, visible = true, startT = null;
-    window.addEventListener("pointermove", function (e) {
-      var r = stage.getBoundingClientRect();
-      var nx = (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2);
-      var ny = (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2);
-      tx = Math.max(-1, Math.min(1, nx)) * 26;
-      ty = Math.max(-1, Math.min(1, ny)) * -16;
-      lastMove = performance.now();
-    }, { passive: true });
-
-    function frame(now) {
-      if (startT === null) startT = now;
-      var time = (now - startT) / 1000;
-      if (visible && !document.hidden) {
-        var idle = now - lastMove > 2500;
-        var gy = idle ? Math.sin(time * .6) * 20 : tx;
-        var gx = idle ? Math.cos(time * .45) * 8 : ty;
-        cx += (gx - cx) * .06; cy += (gy - cy) * .06;
-        logo.style.setProperty("--rx", cx.toFixed(2) + "deg");
-        logo.style.setProperty("--ry", cy.toFixed(2) + "deg");
-        draw(time, cy * Math.PI / 180 * .5);
-      }
-      requestAnimationFrame(frame);
-    }
-
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(stage);
-    }
-    if (reduce) {
-      logo.style.setProperty("--rx", "-6deg");
-      logo.style.setProperty("--ry", "12deg");
-      draw(1.2, 0);               // one still frame, no animation
-    } else {
-      requestAnimationFrame(frame);
-    }
-  })();
 
   /* ---------- footer year ---------- */
   var yr = $("#yr");

@@ -12,7 +12,7 @@ You don't need to know coding. You only ever do three things: **open a file → 
 | `projects.js` | **Your projects list.** Names, details, photo paths | **Most often** |
 | `images/` | All your project photos | Yes (add photos) |
 | `style.css` | Colours, fonts, look and feel | Rarely |
-| `main.js` | Dark-mode button, pop-up, rotating message, WhatsApp number | Rarely |
+| `main.js` | Menu, project layout, pop-up, videos, WhatsApp number | Rarely |
 | `EDITING-GUIDE.md` | This guide | No |
 
 ---
@@ -95,6 +95,21 @@ Now your photos live at `images/project-5/cover.jpg`, `images/project-5/1.jpg`, 
 
 **Don't want a detail?** Leave it as `""` (empty quotes) and that row simply won't show.
 
+
+### Optional extras for a project (new)
+
+| Line | What it does |
+|---|---|
+| `label: "Design visualisation",` | Small note under the card. Use it for renders of homes that aren't built yet. |
+| `wide: true,` | The card fills the whole width of the page. |
+| `coverVideo: "images/project-9/room.mp4",` | A short silent video plays on the card instead of the cover photo. |
+| A `.mp4` inside `photos` | Shows as a video in the pop-up. Put a still photo with the same name plus `-poster.jpg` next to it, e.g. `room.mp4` and `room-poster.jpg`. |
+
+Keep videos short (5 to 10 seconds), silent and under about 5 MB each.
+
+### How the homepage lays out projects
+Cards are placed automatically in an uneven, gallery-like pattern: a big card with a small one beside it, then a small one with a big one, then a full-width one, and repeat. Re-order the blocks in `projects.js` to change which project gets which size. Portrait (tall) photos look best as the cover of the 2nd, 3rd, 5th… projects; wide photos look best on `wide: true` projects.
+
 ### Removing, hiding or re-ordering projects
 - **Remove:** delete the whole block from `{` to `}` (and one comma next to it).
 - **Re-order:** cut and paste blocks. The site shows them in the same order as the file.
@@ -108,16 +123,18 @@ Open **index.html** and press **Ctrl + F**. Every place you may want to edit has
 
 | To change… | Search for |
 |---|---|
-| About heading and paragraphs | `We build houses` |
-| "25+" projects number | `data-count` (change the 25, in two places: `data-count="25"` and the `25+` text) |
+| The big photos at the top of the page | `images/hero` (change the file names; put new wide photos in `images/hero/`) |
+| The words over the top photos | `Turning houses` |
+| The line under the top photos | `smell of rain` |
+| About heading and paragraph | `We build houses` |
 | Name story (Geosmin meaning) | `earthy scent` |
-| A service card | `Architecture`, `Construction`, `Interior Design` |
+| Services | `What we do` |
 | How-we-work steps | `Talk &amp; Plan` |
+| Rampura dusk/day videos | `dusk.mp4` |
+| Anjan section drawings | `section-1.jpg` |
 | Footer quote | `Leave People and Place` |
-| Rotating messages under the title | open **main.js**, search `LINES` |
 | "Work with us" (internship) text | `Students wanted` |
-| The WhatsApp message people send when applying for an internship | `Apply on WhatsApp`, the message is the text after `text=` in the line just above (`%20` = space, `%0A` = new line) |
-| Speed or size of the planets going around the logo | open **main.js**, search `ORBITS` |
+| The WhatsApp message people send when applying for an internship | `Apply on WhatsApp`, the message is the text after `text=` in the same line (`%20` = space, `%0A` = new line) |
 
 **Careful:** only change the plain words. Don't delete anything inside `< >` brackets (like `<p>` or `</p>`).
 
@@ -138,11 +155,12 @@ Also open **main.js** and change `WA_NUMBER` at the top (this is the number used
 
 ## 6. Changing colours
 
-Open **style.css**. At the very top there are two blocks of colours, one for light mode and one for dark mode:
+Open **style.css**. At the very top there is one block of colours:
 
 ```css
---accent: #b4200c;     /* main red */
---accent-2: #e0401a;   /* orange */
+--bg: #fbf6f1;      /* page background */
+--ink: #2b0a07;     /* text */
+--accent: #a31508;  /* logo red, used for links on hover */
 ```
 
 Change the `#` codes. Find a colour code with Google: "colour picker".

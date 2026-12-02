@@ -12,26 +12,37 @@
      placeholder shows instead, so the site never looks broken.
    - Projects appear on the site in the same order as here.
    - Leave a detail as "" and that row simply won't show.
+
+   NEW, all optional:
+   - coverVideo: a short silent .mp4 that plays on the project card
+     instead of the cover photo (the cover photo still shows while
+     it loads).
+   - photos can also list .mp4 videos. Put a still called
+     <same name>-poster.jpg next to each video
+     (e.g. room.mp4 + room-poster.jpg).
+   - label: a small note on the card, e.g. "Design visualisation"
+     for renders of homes that aren't built yet.
+   - wide: true makes the card span the full width of the page.
    ========================================================== */
 
 window.PROJECTS = [
 
   {
-    name: "Anjan Home",
-    location: "Uttrahalli, Bangalore",
-    type: "Mixed Use",
-    area: "1,200 sq ft",
+    name: "Vijay Ganesh Renovation",
+    location: "HSR Layout, Bengaluru",
+    type: "Residential · Renovation",
+    area: "1,500 sq ft",
     year: "2026",
-    duration: "12 months",
-    scope: "Design and Consultation",
-    about: "Calm in the Chaos.",
-    cover: "images/project-1/cover.jpg",
+    duration: "2 months",
+    scope: "",
+    about: "",
+    wide: true,
+    cover: "images/project-9/cover.jpg",
+    coverVideo: "images/project-9/room.mp4",
     photos: [
-      "images/project-1/1.jpg",
-      "images/project-1/2.jpg",
-      "images/project-1/3.jpg",
-      "images/project-1/4.jpg",
-      "images/project-1/5.jpg"
+      "images/project-9/room.mp4",
+      "images/project-9/1.jpg",
+      "images/project-9/bed.mp4"
     ]
   },
 
@@ -44,14 +55,68 @@ window.PROJECTS = [
     duration: "18 months",
     scope: "Design and Consultation",
     about: "Looking forward in a place living in the past.",
-    cover: "images/project-2/cover.jpg",
+    label: "Design visualisation",
+    cover: "images/project-2/7.jpg",
     photos: [
+      "images/project-2/dusk.mp4",
+      "images/project-2/7.jpg",
+      "images/project-2/day.mp4",
       "images/project-2/1.jpg",
       "images/project-2/2.jpg",
+      "images/project-2/front.mp4",
+      "images/project-2/sketch.mp4",
       "images/project-2/3.jpg",
       "images/project-2/4.jpg",
       "images/project-2/5.jpg",
       "images/project-2/6.jpg"
+    ]
+  },
+
+  {
+    name: "Anjan Home",
+    location: "Uttrahalli, Bangalore",
+    type: "Mixed Use",
+    area: "1,200 sq ft",
+    year: "2026",
+    duration: "12 months",
+    scope: "Design and Consultation",
+    about: "Calm in the Chaos.",
+    label: "Design visualisation",
+    cover: "images/project-1/cover.jpg",
+    photos: [
+      "images/project-1/1.jpg",
+      "images/project-1/section-1.jpg",
+      "images/project-1/2.jpg",
+      "images/project-1/section-2.jpg",
+      "images/project-1/3.jpg",
+      "images/project-1/section-3.jpg",
+      "images/project-1/4.jpg",
+      "images/project-1/section-4.jpg",
+      "images/project-1/5.jpg"
+    ]
+  },
+
+  {
+    name: "Dr. Rao's Dental Centre",
+    location: "Bengaluru",
+    type: "Clinic Interiors",
+    area: "1,200 sq ft",
+    year: "2024",
+    duration: "3 months",
+    scope: "Design and Consultation",
+    about: "Colours and volumes get along.",
+    cover: "images/project-6/cover.jpg",
+    photos: [
+      "images/project-6/1.jpg",
+      "images/project-6/2.jpg",
+      "images/project-6/3.jpg",
+      "images/project-6/4.jpg",
+      "images/project-6/5.jpg",
+      "images/project-6/6.jpg",
+      "images/project-6/7.jpg",
+      "images/project-6/8.jpg",
+      "images/project-6/9.jpg",
+      "images/project-6/10.jpg"
     ]
   },
 
@@ -69,7 +134,8 @@ window.PROJECTS = [
       "images/project-3/1.jpg",
       "images/project-3/2.jpg",
       "images/project-3/3.jpg",
-      "images/project-3/4.jpg"
+      "images/project-3/4.jpg",
+      "images/project-3/5.jpg"
     ]
   },
 
@@ -82,8 +148,10 @@ window.PROJECTS = [
     duration: "24 months",
     scope: "Design and Consultation",
     about: "Biggest project till date.",
+    label: "Design visualisation",
     cover: "images/project-4/cover.jpg",
     photos: [
+      "images/project-4/6.jpg",
       "images/project-4/1.jpg",
       "images/project-4/2.jpg",
       "images/project-4/3.jpg",
@@ -107,23 +175,6 @@ window.PROJECTS = [
       "images/project-5/2.jpg",
       "images/project-5/3.jpg",
       "images/project-5/4.jpg"
-    ]
-  },
-
-  {
-    name: "Dr Vinayak Dental Clinic",
-    location: "Bengaluru",
-    type: "Interiors",
-    area: "1,200 sq ft",
-    year: "2024",
-    duration: "3 months",
-    scope: "Design and Consultation",
-    about: "Colours and volumes get along.",
-    cover: "images/project-6/cover.jpg",
-    photos: [
-      "images/project-6/1.jpg",
-      "images/project-6/2.jpg",
-      "images/project-6/3.jpg"
     ]
   },
 
