@@ -31,7 +31,7 @@ window.PROJECTS = [
     name: "Vijay Ganesh Renovation",
     location: "HSR Layout, Bengaluru",
     type: "Residential · Renovation",
-    area: "",
+    area: "1,500 sq ft",
     year: "2026",
     duration: "2 months",
     scope: "",
