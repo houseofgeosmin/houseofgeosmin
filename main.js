@@ -107,6 +107,14 @@
     return v;
   }
 
+  /* ---------- phones: reveal a card's colour photo while it is in the middle of the screen ---------- */
+  var cio = null;
+  if ("IntersectionObserver" in window && !(window.matchMedia && matchMedia("(hover: hover)").matches)) {
+    cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.target.classList.toggle("lit", en.isIntersecting); });
+    }, { rootMargin: "-38% 0px -38% 0px" });
+  }
+
   /* ---------- projects grid: an uneven, gallery-like layout ---------- */
   var projects = (window.PROJECTS || []).filter(function (p) { return p && p.name; });
   var grid = $("#pgrid");
@@ -128,7 +136,8 @@
     var coverSrc = p.cover || photosOf(p).filter(function (x) { return !isVideo(x); })[0];
     if (p.coverVideo) media.appendChild(makeVideo(p.coverVideo, p.cover, p.name, true));
     else media.appendChild(makeImg(coverSrc, p.name));
-    // Pencil-sketch layer: shows first, then wipes away to reveal the colour photo.
+    // Pencil-sketch layer: the colour photo wipes in when the mouse is over the card
+    // (on phones: when the card is in the middle of the screen).
     // It uses "<cover name>-sketch.jpg" next to the cover; if that file is missing, nothing happens.
     if (coverSrc && !reduce) {
       var sk = new Image();
@@ -149,6 +158,7 @@
     b.appendChild(cap);
     b.addEventListener("click", function () { openProject(i, b); });
     observe(media);
+    if (cio) cio.observe(media);
     return b;
   }
 
