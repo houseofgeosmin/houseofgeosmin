@@ -146,16 +146,16 @@
 
     // a rough, grainy eraser stroke rather than a perfect circle
     function rub(x, y) {
-      var R = Math.max(18 * dpr, W * 0.05);
+      var R = Math.max(34 * dpr, W * 0.1);
       m.globalCompositeOperation = "source-over";
       if (last) {
         m.strokeStyle = "rgba(0,0,0,.5)"; m.lineWidth = R * 1.4; m.lineCap = "round";
         m.beginPath(); m.moveTo(last[0], last[1]); m.lineTo(x, y); m.stroke();
       }
-      for (var i = 0; i < 16; i++) {
+      for (var i = 0; i < 30; i++) {
         var a = Math.random() * 6.283, d = Math.random() * R;
         m.fillStyle = "rgba(0,0,0," + (0.4 + Math.random() * 0.45) + ")";
-        m.beginPath(); m.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, (2 + Math.random() * 6) * dpr, 0, 6.283); m.fill();
+        m.beginPath(); m.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, (3 + Math.random() * 9) * dpr, 0, 6.283); m.fill();
       }
       last = [x, y]; painted = true;
     }
