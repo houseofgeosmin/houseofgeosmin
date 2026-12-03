@@ -41,6 +41,7 @@
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         en.target.classList.add("in");
+        if (en.target._onIn) en.target._onIn();
         io.unobserve(en.target);
       });
     }, { threshold: 0.12 });
@@ -103,11 +104,127 @@
     return v;
   }
 
+    /* ---------- the eraser: rub the pencil sketch away to reveal the colour photo ---------- */
+  var finePointer = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
+  function eraser(media, colour, cardEl) {
+    var cv = document.createElement("canvas"); cv.className = "er"; cv.setAttribute("aria-hidden", "true");
+    media.appendChild(cv);
+    var ctx = cv.getContext("2d"), mask = document.createElement("canvas"), m = mask.getContext("2d");
+    var isVid = colour.tagName === "VIDEO", src = null, dpr = 1, W = 0, H = 0;
+    var last = null, active = false, restoring = false, raf = 0, lastCrumb = 0, painted = false;
+
+    function source() {
+      if (src) return src;
+      if (isVid) { src = colour; return src; }
+      var im = colour.tagName === "IMG" ? colour : null;
+      if (!im) return null;
+      if (im.loading === "lazy") im.loading = "eager";
+      src = im; return src;
+    }
+    function ok(s) { return s && (s.tagName === "VIDEO" ? s.readyState >= 2 : (s.complete && s.naturalWidth)); }
+    function drawCover(s) {
+      var sw = s.videoWidth || s.naturalWidth, sh = s.videoHeight || s.naturalHeight, k = Math.max(W / sw, H / sh);
+      var dw = sw * k, dh = sh * k; ctx.drawImage(s, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    }
+    function render() {
+      ctx.globalCompositeOperation = "source-over";
+      ctx.clearRect(0, 0, W, H);
+      var s = source(); if (!painted || !ok(s)) return;
+      ctx.drawImage(mask, 0, 0);
+      ctx.globalCompositeOperation = "source-in";
+      drawCover(s);
+      ctx.globalCompositeOperation = "source-over";
+    }
+    function size() {
+      var r = media.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = cv.width = mask.width = Math.max(1, Math.round(r.width * dpr));
+      H = cv.height = mask.height = Math.max(1, Math.round(r.height * dpr));
+      painted = false; render();
+    }
+    if ("ResizeObserver" in window) new ResizeObserver(size).observe(media); else window.addEventListener("resize", size);
+    media._onIn = function () { size(); var s = source(); if (s && !isVid) s.addEventListener("load", render, { once: true }); };
+
+    // a rough, grainy eraser stroke rather than a perfect circle
+    function rub(x, y) {
+      var R = Math.max(18 * dpr, W * 0.05);
+      m.globalCompositeOperation = "source-over";
+      if (last) {
+        m.strokeStyle = "rgba(0,0,0,.5)"; m.lineWidth = R * 1.4; m.lineCap = "round";
+        m.beginPath(); m.moveTo(last[0], last[1]); m.lineTo(x, y); m.stroke();
+      }
+      for (var i = 0; i < 16; i++) {
+        var a = Math.random() * 6.283, d = Math.random() * R;
+        m.fillStyle = "rgba(0,0,0," + (0.4 + Math.random() * 0.45) + ")";
+        m.beginPath(); m.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, (2 + Math.random() * 6) * dpr, 0, 6.283); m.fill();
+      }
+      last = [x, y]; painted = true;
+    }
+    function crumbs(x, y) {
+      var now = Date.now(); if (reduce || now - lastCrumb < 70) return; lastCrumb = now;
+      for (var i = 0; i < 2; i++) {
+        var c = document.createElement("span"); c.className = "crumb";
+        c.style.left = (x / dpr + (Math.random() - .5) * 16) + "px"; c.style.top = (y / dpr + (Math.random() - .5) * 10) + "px";
+        c.style.setProperty("--dx", ((Math.random() - .5) * 40) + "px");
+        media.appendChild(c); setTimeout(function (el) { return function () { if (el.parentNode) el.parentNode.removeChild(el); }; }(c), 950);
+      }
+    }
+    function loop() {
+      raf = 0;
+      if (restoring) {
+        // the pencil comes back: fade the erased marks out a little each frame
+        m.globalCompositeOperation = "destination-out"; m.fillStyle = "rgba(0,0,0,.035)"; m.fillRect(0, 0, W, H);
+        m.globalCompositeOperation = "source-over";
+        restoring = ++restoreFrames < 110;
+        if (!restoring) { m.clearRect(0, 0, W, H); painted = false; }
+      }
+      render();
+      if (restoring || (active && isVid)) raf = requestAnimationFrame(loop);
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+    var restoreFrames = 0;
+    function start() { if (!W) size(); source(); active = true; restoring = false; last = null; }
+    function stop() { active = false; last = null; restoreFrames = 0; restoring = !reduce; if (reduce) { m.clearRect(0, 0, W, H); painted = false; } kick(); }
+    function fill() { start(); m.globalCompositeOperation = "source-over"; m.fillStyle = "#000"; m.fillRect(0, 0, W, H); painted = true; kick(); }
+
+    if (finePointer) {
+      media.addEventListener("pointerenter", function () { start(); if (reduce) fill(); });
+      media.addEventListener("pointermove", function (e) {
+        if (reduce) return;
+        var r = media.getBoundingClientRect(), x = (e.clientX - r.left) * dpr, y = (e.clientY - r.top) * dpr;
+        rub(x, y); crumbs(x, y); kick();
+      });
+      media.addEventListener("pointerleave", stop);
+    }
+    cardEl.addEventListener("focus", function () { if (cardEl.matches(":focus-visible")) fill(); });
+    cardEl.addEventListener("blur", stop);
+
+    // phones: the card erases itself in a few zig-zag strokes when it reaches the middle of the screen
+    var auto = 0;
+    media._lit = function (on) {
+      cancelAnimationFrame(auto);
+      if (!on) { stop(); return; }
+      start();
+      if (reduce) { fill(); return; }
+      var t0 = 0, rows = 5;
+      function step(t) {
+        if (!t0) t0 = t;
+        var k = Math.min(1, (t - t0) / 1800), row = Math.floor(k * rows), f = k * rows - row;
+        var x = (row % 2 ? 1 - f : f) * W, y = (row + .5) / rows * H + Math.sin(f * 9) * H * .03;
+        rub(x, y); render();
+        if (k < 1) auto = requestAnimationFrame(step); else { m.fillStyle = "#000"; m.fillRect(0, 0, W, H); render(); }
+      }
+      last = null; auto = requestAnimationFrame(step);
+    };
+  }
+
   /* ---------- phones: reveal a card's colour photo while it is in the middle of the screen ---------- */
   var cio = null;
   if ("IntersectionObserver" in window && !(window.matchMedia && matchMedia("(hover: hover)").matches)) {
     cio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { en.target.classList.toggle("lit", en.isIntersecting); });
+      entries.forEach(function (en) {
+        en.target.classList.toggle("lit", en.isIntersecting);
+        if (en.target._lit) en.target._lit(en.isIntersecting);
+      });
     }, { rootMargin: "-38% 0px -38% 0px" });
   }
 
@@ -140,11 +257,13 @@
     } else {
       media.classList.add("nosk");
     }
-    // 2) the colour photo (or video) on top, which drifts in on hover
-    //    (on phones: when the card is in the middle of the screen). No sketch file? The photo just shows.
+    // 2) the colour photo (or video) underneath the pencil: rubbing the sketch with the cursor
+    //    erases the pencil and reveals it (on phones it erases itself when the card is mid-screen).
+    //    No sketch file? The photo just shows.
     var colour = p.coverVideo ? makeVideo(p.coverVideo, p.cover, p.name, true) : makeImg(coverSrc, p.name);
     colour.classList.add("col");
     media.appendChild(colour);
+    eraser(media, colour, b);
 
     var cap = document.createElement("span");
     cap.className = "pcap";

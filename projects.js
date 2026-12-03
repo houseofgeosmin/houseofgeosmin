@@ -28,25 +28,6 @@
 window.PROJECTS = [
 
   {
-    name: "Vijay Ganesh Renovation",
-    location: "HSR Layout, Bengaluru",
-    type: "Residential · Renovation",
-    area: "1,500 sq ft",
-    year: "2026",
-    duration: "2 months",
-    scope: "",
-    about: "",
-    wide: true,
-    cover: "images/project-9/cover.jpg",
-    coverVideo: "images/project-9/room.mp4",
-    photos: [
-      "images/project-9/room.mp4",
-      "images/project-9/1.jpg",
-      "images/project-9/bed.mp4"
-    ]
-  },
-
-  {
     name: "Rampura Home",
     location: "Rampura, Malur",
     type: "Residential",
@@ -83,8 +64,9 @@ window.PROJECTS = [
     scope: "Design and Consultation",
     about: "Calm in the Chaos.",
     label: "Design visualisation",
-    cover: "images/project-1/cover.jpg",
+    cover: "images/project-1/6.jpg",
     photos: [
+      "images/project-1/6.jpg",
       "images/project-1/1.jpg",
       "images/project-1/section-1.jpg",
       "images/project-1/2.jpg",
@@ -215,6 +197,25 @@ window.PROJECTS = [
       "images/project-8/4.jpg",
       "images/project-8/5.jpg",
       "images/project-8/6.jpg"
+    ]
+  },
+
+  {
+    name: "Vijay Ganesh Renovation",
+    location: "HSR Layout, Bengaluru",
+    type: "Residential · Renovation",
+    area: "1,500 sq ft",
+    year: "2026",
+    duration: "2 months",
+    scope: "",
+    about: "",
+    wide: true,
+    cover: "images/project-9/cover.jpg",
+    coverVideo: "images/project-9/room.mp4",
+    photos: [
+      "images/project-9/room.mp4",
+      "images/project-9/1.jpg",
+      "images/project-9/bed.mp4"
     ]
   }
 
