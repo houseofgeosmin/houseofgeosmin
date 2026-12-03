@@ -108,8 +108,9 @@ Now your photos live at `images/project-5/cover.jpg`, `images/project-5/1.jpg`, 
 Keep videos short (5 to 10 seconds), silent and under about 5 MB each.
 
 ### Pencil-sketch effect on the project cards
-Each card shows a coloured-pencil sketch of its cover. Moving the mouse over a card slowly drifts in the colour photo (on phones it happens when the card reaches the middle of the screen). The sketch is a file next to the cover with `-sketch` added to the name, e.g. `images/project-3/cover.jpg` → `images/project-3/cover-sketch.jpg`.
-- **New or changed cover?** Make its sketch with `python3 tools/make_sketch.py images/project-10/cover.jpg` (or ask Claude to do it).
+Each card shows a pencil sketch of its cover, drawn straight onto the page. Moving the mouse over a card slowly drifts in the colour photo (on phones it happens when the card reaches the middle of the screen). The sketch is a file next to the cover with `-sketch` added to the name, e.g. `images/project-3/cover.jpg` → `images/project-3/cover-sketch.jpg`.
+- **New or changed cover?** Put a pencil sketch of it next to the cover with `-sketch.jpg` added to the name. Hand or AI sketches work best: crop off the notebook edges and make the paper white so it melts into the page. `tools/make_sketch.py` can also draw one from the photo.
+- **The big sketches at the top of the page** are in `images/sketches/` and listed in `index.html` (search for `heroStage`).
 - **No sketch file?** The card simply shows the colour photo, nothing breaks.
 
 ### How the homepage lays out projects

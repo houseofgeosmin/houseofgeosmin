@@ -15,13 +15,9 @@
   var isVideo = function (src) { return /\.mp4$/i.test(src || ""); };
   var posterOf = function (src) { return src.replace(/\.mp4$/i, "-poster.jpg"); };
 
-  /* ---------- header: turns solid after the hero; mobile menu ---------- */
+  /* ---------- header: gets a paper background once you scroll; mobile menu ---------- */
   var header = $("#siteHeader");
-  var hero = $(".hero");
-  function onScroll() {
-    var limit = hero ? hero.offsetHeight - 80 : 40;
-    header.classList.toggle("solid", window.scrollY > limit);
-  }
+  function onScroll() { header.classList.toggle("solid", window.scrollY > 30); }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
   $("#menuBtn").addEventListener("click", function () {
@@ -134,18 +130,21 @@
     var media = document.createElement("div");
     media.className = "pmedia grow-in";
     var coverSrc = p.cover || photosOf(p).filter(function (x) { return !isVideo(x); })[0];
-    if (p.coverVideo) media.appendChild(makeVideo(p.coverVideo, p.cover, p.name, true));
-    else media.appendChild(makeImg(coverSrc, p.name));
-    // Pencil-sketch layer: the colour photo wipes in when the mouse is over the card
-    // (on phones: when the card is in the middle of the screen).
-    // It uses "<cover name>-sketch.jpg" next to the cover; if that file is missing, nothing happens.
-    if (coverSrc && !reduce) {
+    // 1) the pencil sketch, drawn straight onto the page ("<cover name>-sketch.jpg" next to the cover)
+    if (coverSrc) {
       var sk = new Image();
-      sk.className = "sk"; sk.alt = ""; sk.setAttribute("aria-hidden", "true"); sk.loading = "lazy"; sk.decoding = "async";
-      sk.onerror = function () { if (sk.parentNode) sk.parentNode.removeChild(sk); };
+      sk.className = "sk"; sk.alt = "Sketch of " + p.name; sk.loading = "lazy"; sk.decoding = "async";
+      sk.onerror = function () { if (sk.parentNode) sk.parentNode.removeChild(sk); media.classList.add("nosk"); };
       sk.src = coverSrc.replace(/\.(jpe?g|png|webp)$/i, "-sketch.jpg");
       media.appendChild(sk);
+    } else {
+      media.classList.add("nosk");
     }
+    // 2) the colour photo (or video) on top, which drifts in on hover
+    //    (on phones: when the card is in the middle of the screen). No sketch file? The photo just shows.
+    var colour = p.coverVideo ? makeVideo(p.coverVideo, p.cover, p.name, true) : makeImg(coverSrc, p.name);
+    colour.classList.add("col");
+    media.appendChild(colour);
 
     var cap = document.createElement("span");
     cap.className = "pcap";
@@ -187,6 +186,29 @@
       }
     }
   }
+
+  /* ---------- hero: sketches that draw themselves, one after another ---------- */
+  (function () {
+    var slides = $$("#heroStage .hs"), cap = $("#heroCap");
+    if (slides.length < 2 || reduce) return;
+    var n = 0;
+    setInterval(function () {
+      slides[n].classList.remove("on");
+      n = (n + 1) % slides.length;
+      slides[n].classList.add("on");
+      if (cap) cap.textContent = slides[n].getAttribute("data-cap") || "";
+    }, 6500);
+  })();
+
+  /* ---------- red pencil underlines draw themselves when seen ---------- */
+  (function () {
+    var heads = $$(".scribble").map(function (s) { return s.parentNode; });
+    if (!("IntersectionObserver" in window)) { heads.forEach(function (h) { h.classList.add("drawn"); }); return; }
+    var dio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("drawn"); dio.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    heads.forEach(function (h) { dio.observe(h); });
+  })();
 
   /* ---------- Rampura: dusk / day switch ---------- */
   (function () {

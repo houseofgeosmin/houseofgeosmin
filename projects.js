@@ -56,9 +56,10 @@ window.PROJECTS = [
     scope: "Design and Consultation",
     about: "Looking forward in a place living in the past.",
     label: "Design visualisation",
-    cover: "images/project-2/7.jpg",
+    cover: "images/project-2/8.jpg",
     photos: [
       "images/project-2/dusk.mp4",
+      "images/project-2/8.jpg",
       "images/project-2/7.jpg",
       "images/project-2/day.mp4",
       "images/project-2/1.jpg",
