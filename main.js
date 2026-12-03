@@ -238,6 +238,21 @@
     return arr;
   }
 
+  // ✏️ EDIT: what the ladder man says when someone hovers over each project
+  var PROJECT_LINES = {
+    "Rampura Home": "Rampura Home! Wait till you see it at dusk. Click to look inside.",
+    "Anjan Home": "Anjan Home in Uttrahalli, three floors of family life. Click for photos!",
+    "Dr. Rao's Dental Centre": "Dr. Rao's Dental Centre, a clinic that doesn't feel like one. Have a look!",
+    "Nisarga": "Nisarga in Jigani. That warm wood living room is my favourite.",
+    "Koppa Home": "Koppa Home: exposed brick, a screen-block wall and a pool. Click it!",
+    "Hosur Villa": "Hosur Villa, a family home just over the border. Peek inside!",
+    "Bonny's Interiors": "Bonny's Interiors, every corner thought through. Take a look.",
+    "IIM Colive": "IIM Colive: 4,000 sq ft of co-living behind that pixel facade!",
+    "Vijay Ganesh Renovation": "Vijay Ganesh in HSR Layout, renovated in just 2 months. Press play!"
+  };
+  function projectLine(p) {
+    return PROJECT_LINES[p.name] || (p.name + (p.location ? ", " + p.location : "") + ". Click to open it!");
+  }
   function slug(n) { return String(n).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 
   function card(p, i, cls) {
@@ -280,6 +295,8 @@
     b.appendChild(media);
     b.appendChild(cap);
     b.addEventListener("click", function () { openProject(i, b); });
+    b.addEventListener("mouseenter", function () { if (window.climberSay) window.climberSay(projectLine(p)); });
+    b.addEventListener("mouseleave", function () { if (window.climberSay) window.climberSay(null); });
     observe(media);
     if (cio) cio.observe(media);
     return b;
@@ -505,7 +522,25 @@
       ladder.style.height = H + "px";
       place();
     }
+    var held = false;
     function speak(t) { say.textContent = t; say.classList.toggle("on", !!t); }
+    // other parts of the page can make him say something (project and contact hovers)
+    window.climberSay = function (t) {
+      if (chatting || mode === "bottom") return;
+      held = !!t; speak(t || "");
+    };
+    // ✏️ EDIT: what he says when someone hovers over a way to contact us
+    [["a[href*='wa.me'][href*='student']", "Students! Send us your CV on WhatsApp, chai's on us."],
+     ["a[href*='wa.me']", "WhatsApp is the quickest way to reach us. We reply fast!"],
+     ["a[href^='mailto:']", "Mail us your plot details and we'll write back soon."],
+     ["a[href*='instagram.com']", "Follow us on Instagram for site updates and new projects!"],
+     ["a[href^='tel:']", "Give us a ring, we love talking about homes."]].forEach(function (pair) {
+      document.querySelectorAll(pair[0]).forEach(function (a) {
+        if (a._said) return; a._said = true;
+        a.addEventListener("mouseenter", function () { window.climberSay(pair[1]); });
+        a.addEventListener("mouseleave", function () { window.climberSay(null); });
+      });
+    });
     function place() {
       var max = document.documentElement.scrollHeight - innerHeight;
       var p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
@@ -526,8 +561,8 @@
     var lines = [
       ["me", "Hello down there! Busy day?"],
       ["crewA", "Just back from Rampura. That stone wall at dusk!"],
-      ["me", "Have you seen the butterfly roofs at Koppa?"],
-      ["crewB", "Seen them? I want one on my house!"],
+      ["me", "Have you seen the screen-block wall at Koppa?"],
+      ["crewB", "Seen it? I want one on my house!"],
       ["crewS", "I\u2019m just here for the chai."],
       ["me", "Folks up there, click any project, they open right up!"]
     ];
@@ -553,7 +588,7 @@
     function startTips() {
       clearInterval(tipT);
       tipT = setInterval(function () {
-        if (chatting || mode === "bottom") return;
+        if (chatting || held || mode === "bottom") return;
         if (say.classList.contains("on")) { speak(""); return; }
         speak(tips[tipI++ % tips.length]);
       }, 4500);
@@ -568,6 +603,56 @@
     climber.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); speak("Whee!"); });
     layout();
     setTimeout(function () { speak(tips[tipI++]); startTips(); }, 1800);
+  })();
+
+
+  /* ---------- footer street: bunting flags + the kid's kite ---------- */
+  (function () {
+    var bunt = document.getElementById("bunt"), flags = $(".street .flags");
+    if (bunt && flags && bunt.getTotalLength) {
+      var L = bunt.getTotalLength(), cols = ["#f6e9dc", "#f2c94c", "#ffb07a"], ns = "http://www.w3.org/2000/svg";
+      for (var k = 1; k < 14; k++) {
+        var pt = bunt.getPointAtLength(L * k / 14), f = document.createElementNS(ns, "path");
+        f.setAttribute("d", "M" + (pt.x - 8) + " " + pt.y + " L" + (pt.x + 8) + " " + pt.y + " L" + pt.x + " " + (pt.y + 16) + " Z");
+        f.setAttribute("fill", cols[k % 3]);
+        flags.appendChild(f);
+      }
+    }
+    var kite = $("#kite"), str = $("#kiteString path"), kid = $("#kiteKid"), talk = $("#contact");
+    if (!kite || !str || !kid || !talk) return;
+    var hx = 0, hy = 0, kx = 0, ky = 0, t0 = performance.now(), running = false;
+    function measure() {
+      var r = kid.getBoundingClientRect(), c = talk.getBoundingClientRect(), W = document.documentElement.clientWidth;
+      hx = r.left + scrollX + r.width * 0.83; hy = r.top + scrollY + r.height * 0.38;   // the kid's raised hand
+      kx = Math.max(24, W * (W < 700 ? 0.06 : 0.1));
+      ky = c.top + scrollY + (W < 700 ? 30 : 120);
+      draw(0);
+    }
+    function draw(t) {
+      var dx = reduce ? 0 : Math.sin(t / 1400) * 14, dy = reduce ? 0 : Math.sin(t / 900) * 8, rot = reduce ? 0 : Math.sin(t / 1100) * 8;
+      var x = kx + dx, y = ky + dy;
+      kite.style.transform = "translate(" + (x - 27) + "px," + y + "px) rotate(" + rot + "deg)";
+      var ax = x, ay = y + 33;                                   // where the string ties onto the kite
+      var cx = (ax + hx) / 2 + (hx - ax) * 0.25 + 40, cy = (ay + hy) / 2 + 60; // a soft sag in the line
+      str.setAttribute("d", "M" + ax + " " + ay + " Q" + cx + " " + cy + " " + hx + " " + hy);
+    }
+    function loop(t) { draw(t - t0); if (running) requestAnimationFrame(loop); }
+    measure();
+    addEventListener("resize", measure);
+    addEventListener("load", measure);
+    if (window.ResizeObserver) new ResizeObserver(measure).observe(document.body);
+    if (!reduce) {
+      var vis = new IntersectionObserver(function (es) {
+        var on = es.some(function (e) { return e.isIntersecting; });
+        if (on && !running) { running = true; requestAnimationFrame(loop); } else if (!on) running = false;
+      });
+      vis.observe(talk); vis.observe($("footer")); if ($("#join")) vis.observe($("#join"));
+    }
+    kite.addEventListener("click", function () {
+      if (reduce) return;
+      kite.classList.remove("loop"); void kite.offsetWidth; kite.classList.add("loop");
+    });
+    kid.addEventListener("mouseenter", function () { if (!reduce) { kite.classList.remove("loop"); void kite.offsetWidth; kite.classList.add("loop"); } });
   })();
 
   /* ---------- footer year ---------- */
