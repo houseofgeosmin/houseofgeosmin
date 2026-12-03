@@ -107,6 +107,11 @@ Now your photos live at `images/project-5/cover.jpg`, `images/project-5/1.jpg`, 
 
 Keep videos short (5 to 10 seconds), silent and under about 5 MB each.
 
+### Pencil-sketch effect on the project cards
+Each card first shows a pencil sketch of its cover, which then wipes away to the colour photo as the card scrolls into view. The sketch is a file next to the cover with `-sketch` added to the name, e.g. `images/project-3/cover.jpg` → `images/project-3/cover-sketch.jpg`.
+- **New or changed cover?** Make its sketch with `python3 tools/make_sketch.py images/project-10/cover.jpg` (or ask Claude to do it).
+- **No sketch file?** The card simply shows the colour photo, nothing breaks.
+
 ### How the homepage lays out projects
 Cards are placed automatically in an uneven, gallery-like pattern: a big card with a small one beside it, then a small one with a big one, then a full-width one, and repeat. Re-order the blocks in `projects.js` to change which project gets which size. Portrait (tall) photos look best as the cover of the 2nd, 3rd, 5th… projects; wide photos look best on `wide: true` projects.
 

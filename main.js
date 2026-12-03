@@ -125,8 +125,18 @@
 
     var media = document.createElement("div");
     media.className = "pmedia grow-in";
+    var coverSrc = p.cover || photosOf(p).filter(function (x) { return !isVideo(x); })[0];
     if (p.coverVideo) media.appendChild(makeVideo(p.coverVideo, p.cover, p.name, true));
-    else media.appendChild(makeImg(p.cover || photosOf(p).filter(function (x) { return !isVideo(x); })[0], p.name));
+    else media.appendChild(makeImg(coverSrc, p.name));
+    // Pencil-sketch layer: shows first, then wipes away to reveal the colour photo.
+    // It uses "<cover name>-sketch.jpg" next to the cover; if that file is missing, nothing happens.
+    if (coverSrc && !reduce) {
+      var sk = new Image();
+      sk.className = "sk"; sk.alt = ""; sk.setAttribute("aria-hidden", "true"); sk.loading = "lazy"; sk.decoding = "async";
+      sk.onerror = function () { if (sk.parentNode) sk.parentNode.removeChild(sk); };
+      sk.src = coverSrc.replace(/\.(jpe?g|png|webp)$/i, "-sketch.jpg");
+      media.appendChild(sk);
+    }
 
     var cap = document.createElement("span");
     cap.className = "pcap";
