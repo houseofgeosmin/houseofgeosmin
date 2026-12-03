@@ -306,22 +306,16 @@
     if (!projects.length) {
       grid.outerHTML = '<p class="say">Projects coming soon.</p>';
     } else {
-      // Rows repeat: a pair (big left + small right), a pair (small left + big right), a full-width one.
-      // A project with  wide: true  always gets a full-width row of its own.
-      var pattern = ["pairA", "pairB", "wide"], pi = 0, i = 0;
+      // Two projects to a row. A project with  wide: true  (or a lone last one) gets a full-width row.
+      var i = 0;
       while (i < projects.length) {
         var row = document.createElement("div");
         row.className = "prow";
-        var kind = projects[i].wide ? "wide" : pattern[pi++ % pattern.length];
-        if (kind !== "wide" && (i + 1 >= projects.length || projects[i + 1].wide)) kind = "wide";
-        if (kind === "wide") {
+        if (projects[i].wide || i + 1 >= projects.length || projects[i + 1].wide) {
           row.appendChild(card(projects[i], i, "c-wide")); i += 1;
-        } else if (kind === "pairA") {
-          row.appendChild(card(projects[i], i, "c-a"));
-          row.appendChild(card(projects[i + 1], i + 1, "c-b")); i += 2;
         } else {
-          row.appendChild(card(projects[i], i, "c-c"));
-          row.appendChild(card(projects[i + 1], i + 1, "c-d")); i += 2;
+          row.appendChild(card(projects[i], i, "c-l"));
+          row.appendChild(card(projects[i + 1], i + 1, "c-r")); i += 2;
         }
         grid.appendChild(row);
       }
