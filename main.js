@@ -238,11 +238,15 @@
     return arr;
   }
 
+  function slug(n) { return String(n).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+
   function card(p, i, cls) {
     var b = document.createElement("button");
     b.type = "button";
     b.className = "pcard " + cls;
     b.setAttribute("aria-label", "Open project: " + p.name);
+    b.id = "project-" + slug(p.name);
+    b._media = null;
 
     var media = document.createElement("div");
     media.className = "pmedia grow-in";
@@ -272,6 +276,7 @@
     $(".m", cap).textContent = [p.location, p.type].filter(Boolean).join(" · ");
     if (p.label) $(".l", cap).textContent = p.label;
 
+    b._media = media;
     b.appendChild(media);
     b.appendChild(cap);
     b.addEventListener("click", function () { openProject(i, b); });
@@ -467,6 +472,103 @@
     if (Math.abs(dx) > 50) showPhoto(cur + (dx < 0 ? 1 : -1));
     sx = null;
   }, { passive: true });
+
+
+  /* ---------- map: click a project name to jump to its card ---------- */
+  function goToProject(name) {
+    var c = document.getElementById("project-" + slug(name));
+    if (!c) { var w = $("#work"); if (w) w.scrollIntoView({ behavior: "smooth" }); return; }
+    c.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    c.classList.add("found");
+    setTimeout(function () { if (c._media && c._media._lit) c._media._lit(true); }, 800);
+    setTimeout(function () { c.classList.remove("found"); if (c._media && c._media._lit && !matchMedia("(hover: none)").matches) c._media._lit(false); }, 4200);
+  }
+  document.querySelectorAll(".plink").forEach(function (t) {
+    t.addEventListener("click", function (e) { e.stopPropagation(); goToProject(t.getAttribute("data-p")); });
+    t.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goToProject(t.getAttribute("data-p")); } });
+  });
+
+  /* ---------- the ladder: a little builder climbs it as you scroll ---------- */
+  (function () {
+    var ladder = $("#ladder"), climber = $("#climber"), say = $("#climberSay"), foot = $("footer");
+    if (!ladder || !climber || !say || !foot) return;
+    var crew = $("#crew"), CH = 82, top0 = 80, H = 0, moveT = null, tipT = null, tipI = 0, mode = "", chatting = false, chatDone = false, chatT = [];
+    var tips = [
+      "Psst\u2026 click any project to look inside.",
+      "Rub a sketch with your cursor, it erases into colour!",
+      "Find a project on the map and click its name.",
+      "Every project opens up with photos and details.",
+      "Try the dusk and day switch at Rampura."
+    ];
+    function layout() {
+      H = Math.max(200, foot.offsetTop - top0 - 70);
+      ladder.style.height = H + "px";
+      place();
+    }
+    function speak(t) { say.textContent = t; say.classList.toggle("on", !!t); }
+    function place() {
+      var max = document.documentElement.scrollHeight - innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      var y = p * (H - CH);
+      climber.style.top = y + "px";
+      // the crew by the tree: stop for a chat when passing
+      if (crew && !reduce) {
+        var cy = crew.getBoundingClientRect().top + scrollY, my = top0 + y;
+        if (Math.abs(my - cy) < 240) { if (!chatting && !chatDone) chat(); }
+        else if (Math.abs(my - cy) > 600) { chatDone = false; }
+        if (chatting && Math.abs(my - cy) > 420) stopChat();
+      }
+      if (chatting) return;
+      if (p > 0.985) {
+        if (mode !== "bottom") { mode = "bottom"; speak("You made it to the bottom! Click me and I\u2019ll carry you back up."); climber.setAttribute("tabindex", "0"); }
+      } else if (mode === "bottom") { mode = ""; speak(""); climber.setAttribute("tabindex", "-1"); }
+    }
+    var lines = [
+      ["me", "Hello down there! Busy day?"],
+      ["crewA", "Just back from Rampura. That stone wall at dusk!"],
+      ["me", "Have you seen the butterfly roofs at Koppa?"],
+      ["crewB", "Seen them? I want one on my house!"],
+      ["crewS", "I\u2019m just here for the chai."],
+      ["me", "Folks up there, click any project, they open right up!"]
+    ];
+    function chat() {
+      chatting = true; clearInterval(tipT); speak("");
+      lines.forEach(function (l, k) {
+        chatT.push(setTimeout(function () {
+          document.querySelectorAll(".crew .fig").forEach(function (f) { f.classList.remove("talking"); });
+          if (l[0] === "me") speak(l[1]);
+          else { speak(""); var f = document.getElementById(l[0]); if (f) { f.setAttribute("data-say", l[1]); f.classList.add("talking"); } }
+        }, k * 2400));
+      });
+      chatT.push(setTimeout(function () {
+        document.querySelectorAll(".crew .fig").forEach(function (f) { f.classList.remove("talking"); });
+        speak(""); chatting = false; chatDone = true; chatT = []; startTips();
+      }, lines.length * 2400 + 400));
+    }
+    function stopChat() {
+      chatT.forEach(clearTimeout); chatT = []; chatting = false; chatDone = true; speak("");
+      document.querySelectorAll(".crew .fig").forEach(function (f) { f.classList.remove("talking"); });
+      startTips();
+    }
+    function startTips() {
+      clearInterval(tipT);
+      tipT = setInterval(function () {
+        if (chatting || mode === "bottom") return;
+        if (say.classList.contains("on")) { speak(""); return; }
+        speak(tips[tipI++ % tips.length]);
+      }, 4500);
+    }
+    addEventListener("scroll", function () {
+      place();
+      if (!reduce) { climber.classList.add("moving"); clearTimeout(moveT); moveT = setTimeout(function () { climber.classList.remove("moving"); }, 160); }
+    }, { passive: true });
+    addEventListener("resize", layout);
+    addEventListener("load", layout);
+    if (window.ResizeObserver) new ResizeObserver(layout).observe(document.body);
+    climber.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); speak("Whee!"); });
+    layout();
+    setTimeout(function () { speak(tips[tipI++]); startTips(); }, 1800);
+  })();
 
   /* ---------- footer year ---------- */
   var yr = $("#yr");

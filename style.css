@@ -63,7 +63,7 @@ h1, h2 { position: relative; }
 .drawn .scribble path { stroke-dashoffset: 0; }
 
 /* sketched lines everywhere use the pencil wobble */
-.pen { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pen { fill: none; stroke: var(--line, var(--ink)); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- buttons: hand-drawn ---------- */
 .btn {
@@ -148,7 +148,7 @@ header.site nav a:hover::after { opacity: .85; transform: scale(1) rotate(-3deg)
 @keyframes walk { from { left: -60px; } to { left: calc(100% + 60px); } }
 @keyframes bob { to { transform: translateY(-2px) rotate(1.5deg); } }
 .standing { width: 46px; height: 92px; right: 2%; bottom: -10px; }
-.sitter { width: 60px; height: 96px; right: 12%; top: 210px; }
+
 .waver { position: relative; width: 44px; height: 100px; }
 .waver .wave-arm { transform-origin: 26px 23px; animation: wave 1.6s ease-in-out infinite; }
 @keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-18deg); } 85% { transform: rotate(10deg); } }
@@ -266,7 +266,7 @@ header.site nav a:hover::after { opacity: .85; transform: scale(1) rotate(-3deg)
 .map-lines path { stroke: var(--pencil); stroke-width: 1.4; }
 .map-label { font-family: var(--hand); font-size: 19px; fill: var(--ink); }
 .map-label.big { font-size: 30px; fill: var(--muted); }
-.map-sub { font-family: var(--hand); font-size: 15px; fill: var(--muted); opacity: .0; transition: opacity .3s; }
+.map-sub { font-family: var(--hand); font-size: 15px; fill: var(--muted); opacity: .9; transition: opacity .3s; }
 .pin { cursor: pointer; outline: none; }
 .pin circle { fill: var(--paper); stroke: var(--ink); stroke-width: 2; transition: transform .35s cubic-bezier(.3,1.6,.5,1), fill .3s; transform-box: fill-box; transform-origin: center; }
 .pin .x { stroke: var(--ink); }
@@ -281,11 +281,11 @@ header.site nav a:hover::after { opacity: .85; transform: scale(1) rotate(-3deg)
 .studio-intro { max-width: 900px; }
 .studio-intro h2, .services h2 { font-size: clamp(32px, 4.2vw, 58px); line-height: 1.15; margin-bottom: 30px; }
 .studio-intro > p:last-child { max-width: 620px; margin: 0; font-size: 19px; color: var(--muted); }
-.noun { position: relative; margin: 170px auto; max-width: 760px; padding: 54px 48px; text-align: center; border: 2px solid var(--ink); border-radius: var(--wobbly); rotate: -.8deg; }
-.noun .word { margin: 0 0 18px; font-size: clamp(42px, 6vw, 82px); line-height: 1; }
+.noun { position: relative; margin: 150px auto; max-width: 540px; padding: 30px 30px 26px; text-align: center; border: 2px solid var(--ink); border-radius: var(--wobbly); rotate: -.8deg; }
+.noun .word { margin: 0 0 10px; font-size: clamp(30px, 3.6vw, 48px); line-height: 1; }
 .noun .pos { font-size: 20px; color: var(--muted); }
-.noun blockquote { margin: 0; font-size: clamp(19px, 2vw, 24px); line-height: 1.7; }
-.noun .after { margin: 22px 0 0; font-size: 18px; color: var(--accent); }
+.noun blockquote { margin: 0; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; }
+.noun .after { margin: 14px 0 0; font-size: 18px; color: var(--accent); }
 .services { position: relative; }
 .svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px; margin-top: 50px; }
 .svc { position: relative; padding: 30px 26px 34px; border: 2px solid var(--ink); border-radius: var(--wobbly); background: transparent;
@@ -339,12 +339,20 @@ header.site nav a:hover::after { opacity: .85; transform: scale(1) rotate(-3deg)
 
 /* ---------- footer: the logo's own colours ---------- */
 footer {
-  position: relative; margin-top: 110px; padding: 34px var(--pad) 26px; color: #fff; background: var(--logo);
+  position: relative; margin-top: 110px; padding: 110px var(--pad) 26px; color: #fff; background: var(--logo);
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 28px;
 }
-/* torn paper edge along the top */
-footer::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 14px; background: var(--paper);
-  -webkit-mask: radial-gradient(10px 7px at 10px 0, #000 98%, transparent) 0 0 / 20px 14px repeat-x; mask: radial-gradient(10px 7px at 10px 0, #000 98%, transparent) 0 0 / 20px 14px repeat-x; }
+/* rolling hills along the top, with trees and people out for a walk */
+footer { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 90 L0 52 Q90 20 200 44 Q300 66 420 38 Q540 8 660 40 Q760 66 880 42 Q1010 14 1120 40 Q1230 64 1330 34 Q1390 18 1440 30 L1440 90 Z'/%3E%3C/svg%3E") top / 100% 90px no-repeat, linear-gradient(#000,#000) 0 88px / 100% calc(100% - 88px) no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 90 L0 52 Q90 20 200 44 Q300 66 420 38 Q540 8 660 40 Q760 66 880 42 Q1010 14 1120 40 Q1230 64 1330 34 Q1390 18 1440 30 L1440 90 Z'/%3E%3C/svg%3E") top / 100% 90px no-repeat, linear-gradient(#000,#000) 0 88px / 100% calc(100% - 88px) no-repeat; }
+.foot-scene { grid-column: 1 / -1; position: relative; height: 104px; margin: -70px calc(var(--pad) * -1) 8px; overflow: hidden; --line: #f6e9dc; --leaf: rgba(246,233,220,.16); border-bottom: 1.5px dashed rgba(246,233,220,.55); }
+.foot-scene .fig svg { filter: none; }
+.ftree { position: absolute; bottom: -2px; width: 74px; height: 98px; }
+.ftree.t1 { left: 7%; } .ftree.t2 { left: 44%; width: 58px; height: 78px; } .ftree.t3 { right: 9%; width: 86px; height: 112px; }
+.fw1 { width: 30px; height: 76px; animation-duration: 46s; animation-delay: -12s; }
+.fw2 { width: 30px; height: 74px; animation-duration: 58s; animation-delay: -36s; }
+.fw3 { width: 22px; height: 54px; animation-duration: 58s; animation-delay: -33s; }
+.fw4 { width: 40px; height: 30px; animation-duration: 40s; animation-delay: -4s; }
 .fmark { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: var(--paper); }
 .fmark .mark { width: 24px; height: 24px; }
 .fquote { margin: 0; font-size: 19px; line-height: 1.4; }
@@ -423,12 +431,12 @@ footer :focus-visible { outline-color: #fff; }
   .pgrid { gap: 72px; }
   .hint { margin-right: 0; }
   .standing { display: none; }
-  .sitter { top: 150px; right: 4%; width: 46px; height: 74px; }
+  .crew { transform: scale(.72); transform-origin: right top; right: 2%; top: 120px; }
   .pointer-fig { display: none; }
   .map-sub { opacity: 1; font-size: 13px; }
   .notes { margin-bottom: 120px; }
   .feature { padding-top: 140px; }
-  .noun { margin: 120px auto; padding: 40px 24px; }
+  .noun { margin: 110px auto; padding: 26px 20px; }
   .join-card { grid-template-columns: 1fr; padding: 34px 24px; gap: 26px; }
   #contact { padding-top: 150px; }
   footer { grid-template-columns: auto minmax(0, 1fr); padding-bottom: 84px; }
@@ -440,7 +448,48 @@ footer :focus-visible { outline-color: #fff; }
   .m-info { padding: 32px 24px 48px; overflow: visible; }
 }
 
+/* ---------- the crew by the tree (studio page) ---------- */
+.crew { position: absolute; right: 7vw; top: 150px; width: 250px; height: 170px; }
+.crew .tree { position: absolute; right: 0; bottom: 0; width: 120px; height: 160px; }
+.crew .sitter { width: 52px; height: 84px; right: 78px; bottom: 0; }
+.crew-a { width: 32px; height: 80px; right: 150px; bottom: 0; }
+.crew-b { width: 32px; height: 80px; right: 196px; bottom: 0; transform: scaleX(-1); }
+.crew-b::after { transform: scaleX(-1) translateY(6px) scale(.8); }
+.crew .fig::after { left: 50%; right: auto; translate: -50% 0; }
+.crew .fig.talking::after { opacity: 1; transform: none; }
+.crew-b.talking::after { transform: scaleX(-1); }
+.crew::after { content: ""; position: absolute; left: 0; right: -10px; bottom: -2px; border-bottom: 1.5px dashed var(--pencil); }
+
+/* ---------- the ladder and its climber (laptops and desktops) ---------- */
+.ladder { position: absolute; top: 80px; right: 14px; width: 30px; height: 0; z-index: 18; pointer-events: none;
+  border-left: 2px solid var(--pencil); border-right: 2px solid var(--pencil);
+  background: repeating-linear-gradient(to bottom, transparent 0 32px, var(--pencil) 32px 34px); opacity: .9; }
+.climber { position: absolute; left: 50%; top: 0; width: 46px; height: 82px; margin-left: -23px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; will-change: top; }
+.climber svg { width: 100%; height: 100%; overflow: visible; filter: url(#pencil); }
+.climber .arm-l, .climber .arm-r, .climber .leg-l, .climber .leg-r { transform-box: fill-box; }
+.climber .arm-l { transform-origin: 100% 100%; } .climber .arm-r { transform-origin: 0 100%; }
+.climber .leg-l, .climber .leg-r { transform-origin: 50% 0; }
+.climber.moving .arm-l { animation: reachL .45s ease-in-out infinite alternate; }
+.climber.moving .arm-r { animation: reachR .45s ease-in-out infinite alternate; }
+.climber.moving .leg-l { animation: stepL .45s ease-in-out infinite alternate; }
+.climber.moving .leg-r { animation: stepR .45s ease-in-out infinite alternate; }
+@keyframes reachL { to { transform: rotate(22deg) translateY(4px); } }
+@keyframes reachR { from { transform: rotate(-18deg) translateY(4px); } to { transform: none; } }
+@keyframes stepL { to { transform: translateY(-6px); } }
+@keyframes stepR { from { transform: translateY(-6px); } to { transform: none; } }
+.climber:hover svg { animation: hop .6s cubic-bezier(.3,1.6,.5,1); }
+.talk { position: absolute; right: 100%; top: 4px; margin-right: 8px; width: max-content; max-width: 220px; text-align: left;
+  font: 16px/1.35 var(--hand); color: var(--ink); padding: 6px 12px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: var(--wobbly);
+  opacity: 0; transform: translateX(8px) scale(.85); transform-origin: right center; transition: opacity .3s, transform .35s cubic-bezier(.3,1.6,.5,1); pointer-events: none; }
+.talk.on { opacity: 1; transform: none; }
+.talk::after { content: ""; position: absolute; right: -8px; top: 14px; border: 7px solid transparent; border-left-color: var(--ink); border-right: 0; }
+.plink { cursor: pointer; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
+.plink:hover, .plink:focus { fill: var(--accent); outline: none; }
+.pcard.found { outline: 2px dashed var(--accent); outline-offset: 10px; border-radius: 6px; }
+@media (max-width: 1023px) { .ladder { display: none; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .climber.moving .arm-l, .climber.moving .arm-r, .climber.moving .leg-l, .climber.moving .leg-r { animation: none; }
   html { scroll-behavior: auto; }
   .walker, .walker svg, .waver .wave-arm, .scroll-cue span { animation: none; }
   .w1 { left: 12%; } .w2 { left: 46%; } .w3 { left: 52%; }

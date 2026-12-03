@@ -140,6 +140,21 @@
       <path d="M8 18 Q6 10 12 9 L15 13 L36 14 Q42 12 44 6 M15 13 Q12 20 14 24 L36 24 L38 14" fill="url(#hatch)"/>
       <path d="M16 24 L15 37 M22 24 L22 37 M31 24 L31 37 M36 24 L38 37"/><circle cx="10" cy="13" r=".8"/>
     </g></symbol>
+    <!-- tree -->
+    <symbol id="tree" viewBox="0 0 120 160"><g class="pen">
+      <path d="M57 158 Q60 122 55 92 M63 158 Q65 120 69 92 M58 124 Q46 112 38 104 M64 112 Q78 102 86 94"/>
+      <path d="M60 96 Q22 104 18 78 Q4 58 24 42 Q22 14 50 12 Q66 -2 84 12 Q108 14 104 40 Q120 60 102 80 Q98 102 60 96 Z" style="fill: var(--leaf, url(#hatch))"/>
+      <path d="M38 62 q8 -6 14 0 M70 38 q8 -6 14 0 M68 72 q8 -6 14 0 M44 34 q6 -5 12 0"/>
+      <path d="M40 158 h44"/>
+    </g></symbol>
+    <!-- the ladder climber, seen from behind with a red hard hat -->
+    <symbol id="fig-climb" viewBox="0 0 50 90"><g class="pen">
+      <path d="M17 11 Q25 -1 33 11 Z" fill="url(#hatch-red)"/>
+      <circle cx="25" cy="14" r="6"/>
+      <path d="M17 23 Q25 19 33 23 L34 52 Q25 55 16 52 Z" fill="url(#hatch-red)"/>
+      <path class="arm-l" d="M18 25 L9 9"/><path class="arm-r" d="M32 25 L41 13"/>
+      <path class="leg-l" d="M20 52 L14 70 L18 86"/><path class="leg-r" d="M30 52 L36 66 L32 82"/>
+    </g></symbol>
     <!-- hand-drawn arrow -->
     <symbol id="arrow" viewBox="0 0 120 60"><g class="pen">
       <path d="M4 10 Q40 2 70 22 Q92 38 110 48"/><path d="M96 50 L111 49 L104 36"/>
@@ -168,54 +183,11 @@
 
 <main id="top">
 
-<!-- ============ TOP OF THE PAGE: where we build + what we do, side by side ============ -->
-<section class="top-spread" aria-label="Where we build and what we do">
-  <div class="where">
-    <p class="pageno">p. 01 &mdash; where we build</p>
-    <h2 id="mapTitle">Around Bengaluru <span class="muted">and beyond.</span></h2>
-    <p class="cap">A rough map from our sketchbook, not to scale. Hover a pin.</p>
-    <div class="map-wrap">
-    <svg class="map" viewBox="0 0 640 440" role="img" aria-label="Hand-drawn map of our project locations around Bengaluru: HSR Layout, Uttrahalli, Jigani, Hosur and Malur">
-      <g class="pen map-lines">
-        <path d="M70 120 Q150 40 260 70 Q330 95 330 170 Q325 250 240 270 Q130 285 80 215 Q55 170 70 120 Z" stroke-dasharray="6 7"/>
-        <path d="M150 128 C240 150 330 160 420 190 S560 240 600 230"/>
-        <path d="M150 128 C170 200 200 260 215 330"/>
-        <path d="M209 187 C280 260 350 320 418 374"/>
-        <path d="M150 128 C260 110 420 100 545 90"/>
-        <path d="M30 420 Q200 400 330 415 T620 405" stroke-dasharray="2 8"/>
-      </g>
-      <text x="96" y="70" class="map-label big">Bengaluru</text>
-      <g class="pin" tabindex="0"><path class="pen x" d="M147 117 l14 14 M161 117 l-14 14"/><text x="166" y="118" class="map-label">city centre</text></g>
-      <g class="pin red-pin" tabindex="0"><circle cx="209" cy="187" r="7"/><text x="222" y="183" class="map-label">HSR Layout</text><text x="222" y="203" class="map-sub">our studio · Vijay Ganesh</text></g>
-      <g class="pin" tabindex="0"><circle cx="110" cy="198" r="6"/><text x="22" y="230" class="map-label">Uttrahalli</text><text x="22" y="250" class="map-sub">Anjan Home</text></g>
-      <g class="pin" tabindex="0"><circle cx="209" cy="330" r="6"/><text x="224" y="335" class="map-label">Jigani</text><text x="224" y="355" class="map-sub">Nisarga · Koppa Home</text></g>
-      <g class="pin" tabindex="0"><circle cx="418" cy="374" r="6"/><text x="432" y="370" class="map-label">Hosur</text><text x="432" y="390" class="map-sub">Hosur Villa</text></g>
-      <g class="pin" tabindex="0"><circle cx="545" cy="90" r="6"/><text x="490" y="62" class="map-label">Malur</text><text x="490" y="122" class="map-sub">Rampura Home</text></g>
-      <g class="pen compass" transform="translate(586 330)"><path d="M0 -26 L7 0 L0 26 L-7 0 Z" fill="url(#hatch-red)"/><text x="-5" y="-32" class="map-label">N</text></g>
-    </svg>
-    <span class="fig map-dog" aria-hidden="true" data-say="woof"><svg viewBox="0 0 50 40"><use href="#fig-dog"/></svg></span>
-  </div>
-  </div>
-  <div class="services">
-    <p class="pageno">p. 02 &mdash; what we do</p>
-    <h2 id="svcTitle">Everything a house needs to become a <span class="red">home.</span>
-      <svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 Q90 6 160 12 T297 9"/></svg>
-    </h2>
-    <!-- ✏️ EDIT: each .svc block is one service card -->
-    <div class="svc-grid">
-      <article class="svc reveal"><span class="n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21L12 3l8 18M7.6 15h8.8M12 3v4"/></svg><h3>Architecture</h3><p>Smart plans that fit your plot, your family and your budget.</p></article>
-      <article class="svc reveal"><span class="n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9.3h18M3 14.7h18M9 4v5.3M15 9.3v5.4M9 14.7V20"/></svg><h3>Construction</h3><p>Solid structure, tidy sites and honest costs, from foundation to finishing.</p></article>
-      <article class="svc reveal"><span class="n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l3 9H5l3-9zM12 12v8M8 21h8"/></svg><h3>Interior Design</h3><p>Warm, practical spaces made to be lived in.</p></article>
-      <article class="svc reveal"><span class="n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M13.5 9.5l2 2"/></svg><h3>Everything in Between</h3><p>Approvals, costing, supervision, handover. The boring bits, handled.</p></article>
-    </div>
-  </div>
-</section>
-
 <!-- ============ HERO: the first page of the sketchbook ============
      ✏️ EDIT: the sketches that change are in images/sketches/ (listed in the <figure> below) -->
 <section class="hero" aria-label="Introduction">
   <div class="hero-note">
-    <p class="pageno">p. 03 &mdash; Bengaluru, since Dec 2023</p>
+    <p class="pageno">p. 01 &mdash; Bengaluru, since Dec 2023</p>
     <!-- ✏️ EDIT: hero lines -->
     <p class="tag">Architecture · Construction · Interiors</p>
     <h1>Turning houses<br>into <span class="red">homes.</span>
@@ -244,6 +216,49 @@
     <span class="fig walker w3"><svg viewBox="0 0 50 40"><use href="#fig-dog"/></svg></span>
   </div>
   <a class="scroll-cue" href="#work" aria-label="Scroll to our work"><span></span></a>
+</section>
+
+<!-- ============ WHERE WE BUILD + WHAT WE DO, side by side ============ -->
+<section class="top-spread" aria-label="Where we build and what we do">
+  <div class="where">
+    <p class="pageno">p. 02 &mdash; where we build</p>
+    <h2 id="mapTitle">Around Bengaluru <span class="muted">and beyond.</span></h2>
+    <p class="cap">A rough map from our sketchbook, not to scale. Click a project name to jump to it.</p>
+    <div class="map-wrap">
+    <svg class="map" viewBox="0 0 640 440" role="img" aria-label="Hand-drawn map of our project locations around Bengaluru: HSR Layout, Uttrahalli, Jigani, Hosur and Malur">
+      <g class="pen map-lines">
+        <path d="M70 120 Q150 40 260 70 Q330 95 330 170 Q325 250 240 270 Q130 285 80 215 Q55 170 70 120 Z" stroke-dasharray="6 7"/>
+        <path d="M150 128 C240 150 330 160 420 190 S560 240 600 230"/>
+        <path d="M150 128 C170 200 200 260 215 330"/>
+        <path d="M209 187 C280 260 350 320 418 374"/>
+        <path d="M150 128 C260 110 420 100 545 90"/>
+        <path d="M30 420 Q200 400 330 415 T620 405" stroke-dasharray="2 8"/>
+      </g>
+      <text x="96" y="70" class="map-label big">Bengaluru</text>
+      <g class="pin" tabindex="0"><path class="pen x" d="M147 117 l14 14 M161 117 l-14 14"/><text x="166" y="118" class="map-label">city centre</text><text x="166" y="140" class="map-sub"><tspan class="plink" data-p="Dr. Rao's Dental Centre" role="link" tabindex="0">Dr. Rao's</tspan> · <tspan class="plink" data-p="Bonny's Interiors" role="link" tabindex="0">Bonny's</tspan> · <tspan class="plink" data-p="IIM Colive" role="link" tabindex="0">IIM Colive</tspan></text></g>
+      <g class="pin red-pin" tabindex="0"><circle cx="209" cy="187" r="7"/><text x="222" y="183" class="map-label">HSR Layout</text><text x="222" y="203" class="map-sub">our studio · <tspan class="plink" data-p="Vijay Ganesh Renovation" role="link" tabindex="0">Vijay Ganesh</tspan></text></g>
+      <g class="pin" tabindex="0"><circle cx="110" cy="198" r="6"/><text x="22" y="230" class="map-label">Uttrahalli</text><text x="22" y="250" class="map-sub"><tspan class="plink" data-p="Anjan Home" role="link" tabindex="0">Anjan Home</tspan></text></g>
+      <g class="pin" tabindex="0"><circle cx="209" cy="330" r="6"/><text x="224" y="335" class="map-label">Jigani</text><text x="224" y="355" class="map-sub"><tspan class="plink" data-p="Nisarga" role="link" tabindex="0">Nisarga</tspan> · <tspan class="plink" data-p="Koppa Home" role="link" tabindex="0">Koppa Home</tspan></text></g>
+      <g class="pin" tabindex="0"><circle cx="418" cy="374" r="6"/><text x="432" y="370" class="map-label">Hosur</text><text x="432" y="390" class="map-sub"><tspan class="plink" data-p="Hosur Villa" role="link" tabindex="0">Hosur Villa</tspan></text></g>
+      <g class="pin" tabindex="0"><circle cx="545" cy="90" r="6"/><text x="490" y="62" class="map-label">Malur</text><text x="490" y="122" class="map-sub"><tspan class="plink" data-p="Rampura Home" role="link" tabindex="0">Rampura Home</tspan></text></g>
+      <g class="pen compass" transform="translate(586 330)"><path d="M0 -26 L7 0 L0 26 L-7 0 Z" fill="url(#hatch-red)"/><text x="-5" y="-32" class="map-label">N</text></g>
+    </svg>
+    <span class="fig map-dog" aria-hidden="true" data-say="woof"><svg viewBox="0 0 50 40"><use href="#fig-dog"/></svg></span>
+  </div>
+  </div>
+  <div class="services">
+    <p class="pageno">p. 03 &mdash; what we do</p>
+    <h2 id="svcTitle">Everything a house needs to become a <span class="red">home.</span>
+      <svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 Q90 6 160 12 T297 9"/></svg>
+    </h2>
+    <!-- ✏️ EDIT: each .svc block is one service card -->
+    <div class="svc-grid">
+      <article class="svc reveal"><span class="n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21L12 3l8 18M7.6 15h8.8M12 3v4"/></svg><h3>Architecture</h3><p>Smart plans that fit your plot, your family and your budget.</p></article>
+      <article class="svc reveal"><span class="n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9.3h18M3 14.7h18M9 4v5.3M15 9.3v5.4M9 14.7V20"/></svg><h3>Construction</h3><p>Solid structure, tidy sites and honest costs, from foundation to finishing.</p></article>
+      <article class="svc reveal"><span class="n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l3 9H5l3-9zM12 12v8M8 21h8"/></svg><h3>Interior Design</h3><p>Warm, practical spaces made to be lived in.</p></article>
+      <article class="svc reveal"><span class="n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M13.5 9.5l2 2"/></svg><h3>Everything in Between</h3><p>Approvals, costing, supervision, handover. The boring bits, handled.</p></article>
+    </div>
+  </div>
 </section>
 
 <!-- ============ WORK (cards are built automatically from projects.js) ============ -->
@@ -309,7 +324,13 @@
     <h2 id="studioTitle">We build houses.<br>You get to host the <span class="red">Griha Pravesh.</span></h2>
     <p>Architecture, construction, interiors, and every little thing in between, all under one roof. From the first sketch to the last switchboard, one team, plot to possession. Honest work, clear costs, and a very happy chai-on-the-balcony ending.</p>
   </div>
-  <span class="fig sitter" data-say="chai break" aria-hidden="true"><svg viewBox="0 0 50 80"><use href="#fig-sit"/></svg></span>
+  <!-- the crew by the tree: the ladder climber stops to chat with them -->
+  <div class="crew" id="crew" aria-hidden="true">
+    <svg class="tree" viewBox="0 0 120 160"><use href="#tree"/></svg>
+    <span class="fig sitter" id="crewS" data-say="chai break"><svg viewBox="0 0 50 80"><use href="#fig-sit"/></svg></span>
+    <span class="fig crew-a" id="crewA" data-say="hello!"><svg viewBox="0 0 40 100"><use href="#fig-woman"/></svg></span>
+    <span class="fig crew-b" id="crewB" data-say="nice view"><svg viewBox="0 0 40 100"><use href="#fig-walk"/></svg></span>
+  </div>
 
   <figure class="noun reveal">
     <!-- ✏️ EDIT: the story behind the name -->
@@ -394,8 +415,31 @@
 
 </main>
 
+<!-- The ladder: a sketched person climbs it as you scroll (laptops and desktops) -->
+<div class="ladder" id="ladder" aria-hidden="true">
+  <button type="button" class="climber" id="climber" aria-label="Back to the top of the page" tabindex="-1">
+    <svg viewBox="0 0 50 90"><g class="pen">
+      <path d="M17 11 Q25 -1 33 11 Z" fill="url(#hatch-red)"/>
+      <circle cx="25" cy="14" r="6"/>
+      <path d="M17 23 Q25 19 33 23 L34 52 Q25 55 16 52 Z" fill="url(#hatch-red)"/>
+      <path class="arm-l" d="M18 25 L9 9"/><path class="arm-r" d="M32 25 L41 13"/>
+      <path class="leg-l" d="M20 52 L14 70 L18 86"/><path class="leg-r" d="M30 52 L36 66 L32 82"/>
+    </g></svg>
+    <span class="talk" id="climberSay"></span>
+  </button>
+</div>
+
 <!-- ============ FOOTER (in the logo's colours) ============ -->
 <footer>
+  <div class="foot-scene" aria-hidden="true">
+    <svg class="ftree t1" viewBox="0 0 120 160"><use href="#tree"/></svg>
+    <svg class="ftree t2" viewBox="0 0 120 160"><use href="#tree"/></svg>
+    <svg class="ftree t3" viewBox="0 0 120 160"><use href="#tree"/></svg>
+    <span class="fig walker fw1"><svg viewBox="0 0 40 100"><use href="#fig-walk"/></svg></span>
+    <span class="fig walker fw2"><svg viewBox="0 0 40 100"><use href="#fig-woman"/></svg></span>
+    <span class="fig walker fw3"><svg viewBox="0 0 40 100"><use href="#fig-kid"/></svg></span>
+    <span class="fig walker fw4"><svg viewBox="0 0 50 40"><use href="#fig-dog"/></svg></span>
+  </div>
   <span class="fmark"><svg class="mark" viewBox="0 300 1240 1180" aria-hidden="true"><use href="#logo-art"/></svg></span>
   <!-- ✏️ EDIT: footer quote -->
   <p class="fquote">Leave People and Places better than you found them.</p>
