@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>House of Geosmin | Architecture · Construction · Interiors | Bengaluru</title>
 <meta name="description" content="House of Geosmin: architecture, construction and interior design in Bengaluru and across South India. From plot to possession, turning houses into homes.">
-<meta name="theme-color" content="#fbf6f1">
+<meta name="theme-color" content="#f6f1e7">
 <meta property="og:title" content="House of Geosmin">
 <meta property="og:description" content="Architecture · Construction · Interiors. Turning houses into homes, across Bengaluru and South India.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://houseofgeosmin.com/images/hero/1-pool-house.jpg">
+<meta property="og:image" content="https://houseofgeosmin.com/images/sketches/rampura.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M48 6C30 34 18 50 18 68c0 14-8 22-16 26h96c-8-4-16-12-16-26 0-18-12-34-30-62l-2 0-1 0z' fill='%23a31508'/%3E%3Cpath d='M0 94c20-8 40-8 50 0 10-8 30-8 50 0z' fill='%23e0401a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Questrial = free look-alike of Century Gothic, only used on devices that don't have Century Gothic -->
-<link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="images/hero/1-pool-house.jpg">
+<!-- Questrial = free look-alike of Century Gothic (only used on devices without it); Architects Daughter = architect's hand lettering for small notes -->
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Questrial&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/sketches/rampura.jpg">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -70,6 +70,98 @@
   </defs>
 </svg>
 
+<!-- Sketched people, hatching and the pencil wobble (used around the page) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="pencil" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <line x1="0" y1="0" x2="0" y2="4" stroke="#3a3430" stroke-width="1.1" opacity=".55"/>
+    </pattern>
+    <pattern id="hatch-red" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="4" stroke="#a31508" stroke-width="1.1" opacity=".6"/>
+    </pattern>
+    <!-- walking man -->
+    <symbol id="fig-walk" viewBox="0 0 40 100"><g class="pen">
+      <circle cx="21" cy="10" r="6"/>
+      <path d="M15 20 Q21 16 27 20 L29 50 Q21 53 14 50 Z" fill="url(#hatch)"/>
+      <path d="M15 22 Q10 34 9 44 M27 22 Q32 32 34 41"/>
+      <path d="M17 50 Q14 72 9 95 M25 50 Q27 72 31 94 M6 95h6 M29 94h6"/>
+    </g></symbol>
+    <!-- woman with a bag -->
+    <symbol id="fig-woman" viewBox="0 0 40 100"><g class="pen">
+      <circle cx="20" cy="10" r="6"/><path d="M14 9 Q14 2 20 3 Q27 3 26 11"/>
+      <path d="M15 19 Q20 16 25 19 L32 62 Q20 66 8 62 Z" fill="url(#hatch-red)"/>
+      <path d="M16 21 Q11 33 12 44 M25 21 Q30 32 30 42"/><rect x="27" y="41" width="8" height="9" rx="1"/>
+      <path d="M15 63 L14 94 M25 63 L26 94 M11 95h5 M24 95h5"/>
+    </g></symbol>
+    <!-- child -->
+    <symbol id="fig-kid" viewBox="0 0 40 100"><g class="pen">
+      <circle cx="20" cy="40" r="7"/>
+      <path d="M14 48 Q20 45 26 48 L27 72 Q20 74 13 72 Z" fill="url(#hatch)"/>
+      <path d="M14 50 Q8 58 7 64 M26 50 Q32 56 34 50"/>
+      <path d="M17 72 L15 95 M23 72 L26 95"/>
+    </g></symbol>
+    <!-- person with an umbrella -->
+    <symbol id="fig-umbrella" viewBox="0 0 50 100"><g class="pen">
+      <path d="M4 22 Q25 2 46 22 Q40 18 35 22 Q30 18 25 22 Q20 18 15 22 Q10 18 4 22 Z" fill="url(#hatch-red)"/>
+      <path d="M25 22 L25 40 Q25 44 29 42"/>
+      <circle cx="21" cy="30" r="5.5"/>
+      <path d="M16 38 Q21 35 26 38 L28 66 Q21 69 13 66 Z" fill="url(#hatch)"/>
+      <path d="M26 41 Q26 41 25 40 M16 40 Q11 50 12 58"/>
+      <path d="M17 66 L15 95 M24 66 L27 95"/>
+    </g></symbol>
+    <!-- person sitting on a ledge -->
+    <symbol id="fig-sit" viewBox="0 0 50 80"><g class="pen">
+      <circle cx="18" cy="10" r="6"/>
+      <path d="M13 19 Q18 16 23 19 L25 46 Q18 48 11 46 Z" fill="url(#hatch)"/>
+      <path d="M22 22 Q30 30 34 26 M14 22 Q9 34 12 42"/>
+      <path d="M12 46 L36 47 L37 72 M20 47 L42 48 L44 72 M35 72h5 M42 72h5"/>
+    </g></symbol>
+    <!-- someone waving -->
+    <symbol id="fig-wave" viewBox="0 0 44 100"><g class="pen">
+      <circle cx="20" cy="12" r="6"/>
+      <path d="M14 21 Q20 18 26 21 L28 54 Q20 57 12 54 Z" fill="url(#hatch-red)"/>
+      <path class="wave-arm" d="M26 23 Q33 14 36 4"/><path d="M14 23 Q9 36 10 46"/>
+      <path d="M16 54 L14 95 M24 54 L27 95 M11 96h5 M25 96h5"/>
+    </g></symbol>
+    <!-- architect with a drawing roll -->
+    <symbol id="fig-roll" viewBox="0 0 50 100"><g class="pen">
+      <circle cx="20" cy="10" r="6"/>
+      <path d="M14 19 Q20 16 26 19 L28 52 Q20 55 12 52 Z" fill="url(#hatch)"/>
+      <path d="M26 22 Q33 28 36 34 M14 22 Q9 34 10 44"/>
+      <path d="M30 40 L47 16 M28 37 L45 13 M30 40 L28 37 M47 16 L45 13"/>
+      <path d="M16 52 L13 95 M24 52 L28 95 M10 96h5 M26 96h5"/>
+    </g></symbol>
+    <!-- dog -->
+    <symbol id="fig-dog" viewBox="0 0 50 40"><g class="pen">
+      <path d="M8 18 Q6 10 12 9 L15 13 L36 14 Q42 12 44 6 M15 13 Q12 20 14 24 L36 24 L38 14" fill="url(#hatch)"/>
+      <path d="M16 24 L15 37 M22 24 L22 37 M31 24 L31 37 M36 24 L38 37"/><circle cx="10" cy="13" r=".8"/>
+    </g></symbol>
+    <!-- tree -->
+    <symbol id="tree" viewBox="0 0 120 160"><g class="pen">
+      <path d="M57 158 Q60 122 55 92 M63 158 Q65 120 69 92 M58 124 Q46 112 38 104 M64 112 Q78 102 86 94"/>
+      <path d="M60 96 Q22 104 18 78 Q4 58 24 42 Q22 14 50 12 Q66 -2 84 12 Q108 14 104 40 Q120 60 102 80 Q98 102 60 96 Z" style="fill: var(--leaf, url(#hatch))"/>
+      <path d="M38 62 q8 -6 14 0 M70 38 q8 -6 14 0 M68 72 q8 -6 14 0 M44 34 q6 -5 12 0"/>
+      <path d="M40 158 h44"/>
+    </g></symbol>
+    <!-- the ladder climber, seen from behind with a red hard hat -->
+    <symbol id="fig-climb" viewBox="0 0 50 90"><g class="pen">
+      <path d="M17 11 Q25 -1 33 11 Z" fill="url(#hatch-red)"/>
+      <circle cx="25" cy="14" r="6"/>
+      <path d="M17 23 Q25 19 33 23 L34 52 Q25 55 16 52 Z" fill="url(#hatch-red)"/>
+      <path class="arm-l" d="M18 25 L9 9"/><path class="arm-r" d="M32 25 L41 13"/>
+      <path class="leg-l" d="M20 52 L14 70 L18 86"/><path class="leg-r" d="M30 52 L36 66 L32 82"/>
+    </g></symbol>
+    <!-- hand-drawn arrow -->
+    <symbol id="arrow" viewBox="0 0 120 60"><g class="pen">
+      <path d="M4 10 Q40 2 70 22 Q92 38 110 48"/><path d="M96 50 L111 49 L104 36"/>
+    </g></symbol>
+  </defs>
+</svg>
+
 <a class="skip" href="#work">Skip to our work</a>
 
 <!-- ============ HEADER ============ -->
@@ -91,123 +183,191 @@
 
 <main id="top">
 
-<!-- ============ HERO: full-screen photos that slowly grow and fade ============
-     ✏️ EDIT: to change a photo, change the src="images/hero/..." path.
-     Wide (landscape) photos work best. Keep 3 to 5 photos. -->
-<section class="hero" aria-label="Featured work">
-  <div class="slides" id="slides">
-    <!-- ✏️ EDIT: each <figure> is one photo; the words in <figcaption> name the project -->
-    <figure class="slide"><img src="images/hero/1-pool-house.jpg" alt="Koppa Home: two-storey house with brick, concrete screen blocks and a pool"><figcaption>Koppa Home · Design visualisation</figcaption></figure>
-    <figure class="slide"><img src="images/hero/2-rampura-night.jpg" alt="Rampura Home at night under a starry sky" loading="lazy"><figcaption>Rampura Home · Design visualisation</figcaption></figure>
-    <figure class="slide"><img src="images/hero/3-wood-living.jpg" alt="Nisarga: living room with a wood-panelled ceiling and warm cove lighting" loading="lazy"><figcaption>Nisarga · Jigani</figcaption></figure>
-    <figure class="slide"><img src="images/hero/4-loft.jpg" alt="Anjan Home: upper-floor lounge with indoor plants and a black railing" loading="lazy"><figcaption>Anjan Home · Design visualisation</figcaption></figure>
-  </div>
-  <div class="hero-text">
+<!-- ============ HERO: the first page of the sketchbook ============
+     ✏️ EDIT: the sketches that change are in images/sketches/ (listed in the <figure> below) -->
+<section class="hero" aria-label="Introduction">
+  <div class="hero-note">
+    <p class="pageno">p. 01 &mdash; Bengaluru, since Dec 2023</p>
     <!-- ✏️ EDIT: hero lines -->
     <p class="tag">Architecture · Construction · Interiors</p>
-    <h1>Turning houses<br>into homes.</h1>
+    <h1>Turning houses<br>into <span class="red">homes.</span>
+      <svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 Q80 4 150 10 T297 8"/></svg>
+    </h1>
+    <p class="hero-sub">From the first smell of rain on soil to your Griha Pravesh. Flip through our sketchbook.</p>
+    <a class="btn btn-solid" href="#work">See our work <span class="arr" aria-hidden="true">&darr;</span></a>
+  </div>
+
+  <figure class="hero-sketch" aria-roledescription="slideshow" aria-label="Sketches of our projects">
+    <span class="tape t1" aria-hidden="true"></span><span class="tape t2" aria-hidden="true"></span>
+    <div class="hs-stage" id="heroStage">
+      <img class="hs on" src="images/sketches/rampura.jpg" alt="Pencil sketch of Rampura Home, front elevation" data-cap="Rampura Home · Malur">
+      <img class="hs" src="images/sketches/koppa.jpg" alt="Pencil sketch of Koppa Home with its butterfly roofs" data-cap="Koppa Home · Jigani" loading="lazy">
+      <img class="hs" src="images/sketches/nisarga.jpg" alt="Pencil sketch of Nisarga with planted balconies" data-cap="Nisarga · Jigani" loading="lazy">
+      <img class="hs" src="images/sketches/anjan.jpg" alt="Pencil sketch of Anjan Home on its street" data-cap="Anjan Home · Uttrahalli" loading="lazy">
+      <img class="hs" src="images/sketches/hosur.jpg" alt="Pencil sketch of Hosur Villa with its tall columns" data-cap="Hosur Villa · Hosur" loading="lazy">
+      <img class="hs" src="images/sketches/bonnys.jpg" alt="Pencil sketch of the living room at Bonny's Interiors" data-cap="Bonny's Interiors · Bengaluru" loading="lazy">
+    </div>
+    <figcaption><svg class="cap-arrow" aria-hidden="true"><use href="#arrow"/></svg><span id="heroCap">Rampura Home · Malur</span></figcaption>
+  </figure>
+
+  <div class="ground" aria-hidden="true">
+    <span class="fig walker w1" data-say="morning!"><svg viewBox="0 0 40 100"><use href="#fig-walk"/></svg></span>
+    <span class="fig walker w2" data-say="nice house!"><svg viewBox="0 0 40 100"><use href="#fig-woman"/></svg></span>
+    <span class="fig walker w3"><svg viewBox="0 0 50 40"><use href="#fig-dog"/></svg></span>
   </div>
   <a class="scroll-cue" href="#work" aria-label="Scroll to our work"><span></span></a>
 </section>
 
-<!-- ✏️ EDIT: statement line -->
-<p class="say reveal">From the first smell of rain on soil<br>to your Griha Pravesh.</p>
-
-<!-- ============ WORK (cards are built automatically from projects.js) ============ -->
-<section id="work" aria-labelledby="workTitle">
-  <h2 class="eyebrow" id="workTitle">Selected work</h2>
-  <div class="pgrid" id="pgrid"></div>
+<!-- ============ WHERE WE BUILD + WHAT WE DO, side by side ============ -->
+<section class="top-spread" aria-label="Where we build and what we do">
+  <div class="where">
+    <p class="pageno">p. 02 &mdash; where we build</p>
+    <h2 id="mapTitle">Around Bengaluru <span class="muted">and beyond.</span></h2>
+    <p class="cap">A rough map from our sketchbook, not to scale. Click a project name to jump to it.</p>
+    <div class="map-wrap">
+    <svg class="map" viewBox="0 0 640 440" role="img" aria-label="Hand-drawn map of our project locations around Bengaluru: HSR Layout, Uttrahalli, Jigani, Hosur and Malur">
+      <g class="pen map-lines">
+        <path d="M70 120 Q150 40 260 70 Q330 95 330 170 Q325 250 240 270 Q130 285 80 215 Q55 170 70 120 Z" stroke-dasharray="6 7"/>
+        <path d="M150 128 C240 150 330 160 420 190 S560 240 600 230"/>
+        <path d="M150 128 C170 200 200 260 215 330"/>
+        <path d="M209 187 C280 260 350 320 418 374"/>
+        <path d="M150 128 C260 110 420 100 545 90"/>
+        <path d="M30 420 Q200 400 330 415 T620 405" stroke-dasharray="2 8"/>
+      </g>
+      <text x="96" y="70" class="map-label big">Bengaluru</text>
+      <g class="pin" tabindex="0"><path class="pen x" d="M147 117 l14 14 M161 117 l-14 14"/><text x="166" y="118" class="map-label">city centre</text><text x="166" y="140" class="map-sub"><tspan class="plink" data-p="Dr. Rao's Dental Centre" role="link" tabindex="0">Dr. Rao's</tspan> · <tspan class="plink" data-p="Bonny's Interiors" role="link" tabindex="0">Bonny's</tspan> · <tspan class="plink" data-p="IIM Colive" role="link" tabindex="0">IIM Colive</tspan></text></g>
+      <g class="pin red-pin" tabindex="0"><circle cx="209" cy="187" r="7"/><text x="222" y="183" class="map-label">HSR Layout</text><text x="222" y="203" class="map-sub">our studio · <tspan class="plink" data-p="Vijay Ganesh Renovation" role="link" tabindex="0">Vijay Ganesh</tspan></text></g>
+      <g class="pin" tabindex="0"><circle cx="110" cy="198" r="6"/><text x="22" y="230" class="map-label">Uttrahalli</text><text x="22" y="250" class="map-sub"><tspan class="plink" data-p="Anjan Home" role="link" tabindex="0">Anjan Home</tspan></text></g>
+      <g class="pin" tabindex="0"><circle cx="209" cy="330" r="6"/><text x="224" y="335" class="map-label">Jigani</text><text x="224" y="355" class="map-sub"><tspan class="plink" data-p="Nisarga" role="link" tabindex="0">Nisarga</tspan> · <tspan class="plink" data-p="Koppa Home" role="link" tabindex="0">Koppa Home</tspan></text></g>
+      <g class="pin" tabindex="0"><circle cx="418" cy="374" r="6"/><text x="432" y="370" class="map-label">Hosur</text><text x="432" y="390" class="map-sub"><tspan class="plink" data-p="Hosur Villa" role="link" tabindex="0">Hosur Villa</tspan></text></g>
+      <g class="pin" tabindex="0"><circle cx="545" cy="90" r="6"/><text x="490" y="62" class="map-label">Malur</text><text x="490" y="122" class="map-sub"><tspan class="plink" data-p="Rampura Home" role="link" tabindex="0">Rampura Home</tspan></text></g>
+      <g class="pen compass" transform="translate(586 330)"><path d="M0 -26 L7 0 L0 26 L-7 0 Z" fill="url(#hatch-red)"/><text x="-5" y="-32" class="map-label">N</text></g>
+    </svg>
+    <span class="fig map-dog" aria-hidden="true" data-say="woof"><svg viewBox="0 0 50 40"><use href="#fig-dog"/></svg></span>
+  </div>
+  </div>
+  <div class="services">
+    <p class="pageno">p. 03 &mdash; what we do</p>
+    <h2 id="svcTitle">Everything a house needs to become a <span class="red">home.</span>
+      <svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 Q90 6 160 12 T297 9"/></svg>
+    </h2>
+    <!-- ✏️ EDIT: each .svc block is one service card -->
+    <div class="svc-grid">
+      <article class="svc reveal"><span class="n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21L12 3l8 18M7.6 15h8.8M12 3v4"/></svg><h3>Architecture</h3><p>Smart plans that fit your plot, your family and your budget.</p></article>
+      <article class="svc reveal"><span class="n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9.3h18M3 14.7h18M9 4v5.3M15 9.3v5.4M9 14.7V20"/></svg><h3>Construction</h3><p>Solid structure, tidy sites and honest costs, from foundation to finishing.</p></article>
+      <article class="svc reveal"><span class="n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l3 9H5l3-9zM12 12v8M8 21h8"/></svg><h3>Interior Design</h3><p>Warm, practical spaces made to be lived in.</p></article>
+      <article class="svc reveal"><span class="n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M13.5 9.5l2 2"/></svg><h3>Everything in Between</h3><p>Approvals, costing, supervision, handover. The boring bits, handled.</p></article>
+    </div>
+  </div>
 </section>
 
 <!-- ============ FEATURE: Rampura dusk / day ============ -->
 <section class="feature" aria-labelledby="ramTitle">
   <div class="feature-head">
-    <h2 id="ramTitle">Rampura Home, <span class="muted">dusk to day.</span></h2>
+    <div>
+      <p class="pageno">p. 04 &mdash; a study in light</p>
+      <h2 id="ramTitle">Rampura Home, <span class="muted">dusk to day.</span></h2>
+    </div>
     <div class="switch" role="group" aria-label="Time of day">
       <button type="button" class="on" id="duskBtn" aria-pressed="true">Dusk</button>
       <button type="button" id="dayBtn" aria-pressed="false">Day</button>
     </div>
   </div>
-  <div class="dd" id="dayDusk">
-    <video class="lazyvid" id="vDusk" muted loop playsinline preload="none" poster="images/project-2/dusk-poster.jpg" aria-label="Rampura Home at dusk, slow approach from the street"><source data-src="images/project-2/dusk.mp4" type="video/mp4"></video>
-    <video class="lazyvid day" id="vDay" muted loop playsinline preload="none" poster="images/project-2/day-poster.jpg" aria-label="Rampura Home in daylight, slow approach from the street"><source data-src="images/project-2/day.mp4" type="video/mp4"></video>
+  <div class="pasted">
+    <span class="tape t1" aria-hidden="true"></span><span class="tape t2" aria-hidden="true"></span>
+    <div class="dd" id="dayDusk">
+      <video class="lazyvid" id="vDusk" muted loop playsinline preload="none" poster="images/project-2/dusk-poster.jpg" aria-label="Rampura Home at dusk, slow approach from the street"><source data-src="images/project-2/dusk.mp4" type="video/mp4"></video>
+      <video class="lazyvid day" id="vDay" muted loop playsinline preload="none" poster="images/project-2/day-poster.jpg" aria-label="Rampura Home in daylight, slow approach from the street"><source data-src="images/project-2/day.mp4" type="video/mp4"></video>
+    </div>
   </div>
   <p class="cap">Rampura, Malur · Design visualisation</p>
 </section>
 
-<!-- ============ FEATURE: Anjan Home sections ============ -->
-<section class="feature cut" aria-labelledby="cutTitle">
-  <h2 id="cutTitle">Anjan Home, <span class="muted">cut open.</span></h2>
-  <p class="cap">Uttrahalli, Bangalore · Sectional views</p>
-  <div class="cut-stage" id="cutStage">
-    <img src="images/project-1/section-1.jpg" alt="Anjan Home section: parking, living and kitchen, bedrooms above" class="on" loading="lazy">
-    <img src="images/project-1/section-2.jpg" alt="Anjan Home section: stair, swing level and lounge" loading="lazy">
-    <img src="images/project-1/section-3.jpg" alt="Anjan Home section: panelled stair void with wardrobes and baths" loading="lazy">
-    <img src="images/project-1/section-4.jpg" alt="Anjan Home section: skylight over the stair" loading="lazy">
+<!-- ============ WORK (cards are built automatically from projects.js) ============ -->
+<section id="work" aria-labelledby="workTitle">
+  <div class="work-head">
+    <div>
+      <p class="pageno">p. 05 &mdash; the work</p>
+      <h2 id="workTitle">Selected work
+        <svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 Q90 6 160 12 T297 9"/></svg>
+      </h2>
+    </div>
+    <p class="hint"><svg class="hint-arrow" aria-hidden="true"><use href="#arrow"/></svg><span class="hint-mouse">rub a sketch with your cursor to erase it into colour</span><span class="hint-touch">scroll slowly and watch the pencil rub off</span></p>
+    <span class="fig standing" data-say="pick one!" aria-hidden="true"><svg viewBox="0 0 50 100"><use href="#fig-roll"/></svg></span>
   </div>
-  <p class="cut-note" id="cutNote" aria-live="polite">Parking, living and kitchen, then bedrooms above.</p>
-  <div class="cut-tabs" id="cutTabs" role="group" aria-label="Choose a section">
-    <button type="button" class="on" aria-pressed="true" data-note="Parking, living and kitchen, then bedrooms above.">Floor by floor</button>
-    <button type="button" aria-pressed="false" data-note="The stair, the swing level and the lounge below.">Living and swing</button>
-    <button type="button" aria-pressed="false" data-note="Panelled stair void with wardrobes and baths alongside.">The tall wall</button>
-    <button type="button" aria-pressed="false" data-note="A skylight over the stair that links every floor.">Light from above</button>
+  <div class="pgrid" id="pgrid"></div>
+</section>
+
+<!-- ============ MATERIAL PALETTE (new) ============ -->
+<section class="materials" aria-labelledby="matTitle">
+  <p class="pageno">p. 06 &mdash; material palette</p>
+  <h2 id="matTitle">Things we love <span class="red">building with.</span>
+    <svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11 Q80 5 150 11 T297 8"/></svg>
+  </h2>
+  <!-- ✏️ EDIT: each <figure> is one swatch, cut from our own projects (images/materials/) -->
+  <div class="swatches">
+    <figure class="swatch reveal"><span class="tape" aria-hidden="true"></span><img src="images/materials/stone.jpg" alt="Natural stone cladding" loading="lazy"><figcaption>Natural stone<small>Rampura Home</small></figcaption></figure>
+    <figure class="swatch reveal"><span class="tape" aria-hidden="true"></span><img src="images/materials/brick.jpg" alt="Exposed brick" loading="lazy"><figcaption>Exposed brick<small>Koppa Home</small></figcaption></figure>
+    <figure class="swatch reveal"><span class="tape" aria-hidden="true"></span><img src="images/materials/jaali.jpg" alt="Concrete screen blocks" loading="lazy"><figcaption>Screen blocks<small>Koppa Home</small></figcaption></figure>
+    <figure class="swatch reveal"><span class="tape" aria-hidden="true"></span><img src="images/materials/wood.jpg" alt="Warm wood panelling" loading="lazy"><figcaption>Warm wood<small>Nisarga</small></figcaption></figure>
+    <figure class="swatch reveal"><span class="tape" aria-hidden="true"></span><img src="images/materials/terracotta.jpg" alt="Patterned terracotta flooring" loading="lazy"><figcaption>Terracotta<small>Anjan Home</small></figcaption></figure>
+    <figure class="swatch reveal"><span class="tape" aria-hidden="true"></span><img src="images/materials/plaster.jpg" alt="Textured lime plaster" loading="lazy"><figcaption>Textured plaster<small>Rampura Home</small></figcaption></figure>
   </div>
+  <span class="fig pointer-fig" data-say="feel that texture!" aria-hidden="true"><svg viewBox="0 0 40 100"><use href="#fig-walk"/></svg></span>
 </section>
 
 <!-- ============ STUDIO ============ -->
 <section id="studio" aria-labelledby="studioTitle">
-  <svg class="deco d-studio" viewBox="0 0 200 240" aria-hidden="true"><use href="#deco-petal"/></svg>
   <div class="studio-intro reveal">
-    <p class="eyebrow">The studio</p>
+    <p class="pageno">p. 07 &mdash; the studio</p>
     <!-- ✏️ EDIT: about heading + paragraph -->
-    <h2 id="studioTitle">We build houses.<br>You get to host the <span class="grad">Griha Pravesh.</span></h2>
+    <h2 id="studioTitle">We build houses.<br>You get to host the <span class="red">Griha Pravesh.</span></h2>
     <p>Architecture, construction, interiors, and every little thing in between, all under one roof. From the first sketch to the last switchboard, one team, plot to possession. Honest work, clear costs, and a very happy chai-on-the-balcony ending.</p>
   </div>
-</section>
+  <!-- the crew by the tree: the ladder climber stops to chat with them -->
+  <div class="crew" id="crew" aria-hidden="true">
+    <svg class="tree" viewBox="0 0 120 160"><use href="#tree"/></svg>
+    <span class="fig sitter" id="crewS" data-say="chai break"><svg viewBox="0 0 50 80"><use href="#fig-sit"/></svg></span>
+    <span class="fig crew-a" id="crewA" data-say="hello!"><svg viewBox="0 0 40 100"><use href="#fig-woman"/></svg></span>
+    <span class="fig crew-b" id="crewB" data-say="nice view"><svg viewBox="0 0 40 100"><use href="#fig-walk"/></svg></span>
+  </div>
 
-<section class="noun-band" aria-label="The meaning of Geosmin">
-  <svg class="deco d-noun" viewBox="0 0 300 140" aria-hidden="true"><use href="#deco-ripple"/></svg>
   <figure class="noun reveal">
     <!-- ✏️ EDIT: the story behind the name -->
-    <p class="word"><span class="grad">Geosmin</span> <span class="pos">noun</span></p>
+    <p class="word"><span class="red">Geosmin</span> <span class="pos">(noun)</span></p>
     <blockquote>The earthy scent of fresh soil after the first rain. The smell of ground being broken, and something new about to rise.</blockquote>
     <p class="after">Every great home begins with that smell.</p>
   </figure>
-</section>
 
-<section class="services" aria-labelledby="svcTitle">
-  <svg class="deco d-svc" viewBox="0 0 200 200" aria-hidden="true"><use href="#deco-arcs"/></svg>
-  <p class="eyebrow">What we do</p>
-  <h2 id="svcTitle" class="reveal">Everything a house needs to become a <span class="grad">home.</span></h2>
-  <!-- ✏️ EDIT: each .svc block is one service card -->
-  <div class="svc-grid">
-    <article class="svc reveal"><span class="n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21L12 3l8 18M7.6 15h8.8M12 3v4"/></svg><h3>Architecture</h3><p>Smart plans that fit your plot, your family and your budget.</p></article>
-    <article class="svc reveal"><span class="n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9.3h18M3 14.7h18M9 4v5.3M15 9.3v5.4M9 14.7V20"/></svg><h3>Construction</h3><p>Solid structure, tidy sites and honest costs, from foundation to finishing.</p></article>
-    <article class="svc reveal"><span class="n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l3 9H5l3-9zM12 12v8M8 21h8"/></svg><h3>Interior Design</h3><p>Warm, practical spaces made to be lived in.</p></article>
-    <article class="svc reveal"><span class="n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M13.5 9.5l2 2"/></svg><h3>Everything in Between</h3><p>Approvals, costing, supervision, handover. The boring bits, handled.</p></article>
+
+  <div class="process">
+    <p class="eyebrow steps-eyebrow">How we work</p>
+    <!-- ✏️ EDIT: steps -->
+    <ol class="steps">
+      <li class="reveal"><h3>Talk &amp; Plan</h3><p>We listen first: your needs, plot, budget and timeline.</p></li>
+      <li class="reveal"><h3>Design &amp; Cost</h3><p>Drawings plus a detailed BOQ, so you know where every rupee goes.</p></li>
+      <li class="reveal"><h3>Build</h3><p>Quality work on site with regular updates, photos included.</p></li>
+      <li class="reveal"><h3>Handover</h3><p>Keys in hand, final checks done, Griha Pravesh ready.</p></li>
+    </ol>
   </div>
-
-  <p class="eyebrow steps-eyebrow">How we work</p>
-  <!-- ✏️ EDIT: steps -->
-  <ol class="steps">
-    <li class="reveal"><span class="dot" aria-hidden="true"></span><h3>Talk &amp; Plan</h3><p>We listen first: your needs, plot, budget and timeline.</p></li>
-    <li class="reveal"><span class="dot" aria-hidden="true"></span><h3>Design &amp; Cost</h3><p>Drawings plus a detailed BOQ, so you know where every rupee goes.</p></li>
-    <li class="reveal"><span class="dot" aria-hidden="true"></span><h3>Build</h3><p>Quality work on site with regular updates, photos included.</p></li>
-    <li class="reveal"><span class="dot" aria-hidden="true"></span><h3>Handover</h3><p>Keys in hand, final checks done, Griha Pravesh ready.</p></li>
-  </ol>
 </section>
+
 
 <!-- ============ CONTACT ============ -->
 <section id="contact" aria-labelledby="contactTitle">
-  <svg class="deco d-contact" viewBox="0 0 200 240" aria-hidden="true"><use href="#deco-petal"/></svg>
-  <p class="eyebrow">Contact</p>
-  <h2 id="contactTitle" class="reveal">Let's talk about <span class="grad">your home.</span></h2>
+  <p class="pageno">p. 08 &mdash; say hello</p>
+  <h2 id="contactTitle" class="reveal">Let's talk about <span class="red">your home.</span>
+    <svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 Q70 16 150 9 T297 12"/></svg>
+  </h2>
   <p class="lead reveal">The quickest way to reach us is WhatsApp. We reply fast (and we don't send brochures at midnight).</p>
-  <!-- ✏️ EDIT: search for 8884942593 to change the number everywhere -->
-  <a class="btn btn-solid reveal" href="https://wa.me/918884942593?text=Hi%20House%20of%20Geosmin%2C%20I%27d%20like%20to%20talk%20about%20my%20project." target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2L9 9.5z"/></svg>
-    WhatsApp us <span class="arr" aria-hidden="true">&rarr;</span>
-  </a>
+  <div class="cta-row">
+    <span class="fig waver" data-say="hello!" aria-hidden="true"><svg viewBox="0 0 44 100"><use href="#fig-wave"/></svg></span>
+    <!-- ✏️ EDIT: search for 8884942593 to change the number everywhere -->
+    <a class="btn btn-solid reveal" href="https://wa.me/918884942593?text=Hi%20House%20of%20Geosmin%2C%20I%27d%20like%20to%20talk%20about%20my%20project." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2L9 9.5z"/></svg>
+      WhatsApp us <span class="arr" aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
   <div class="ccards">
     <a class="ccard reveal" href="tel:+918884942593">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
@@ -228,26 +388,108 @@
 <!-- ============ WORK WITH US (internships) ============ -->
 <section id="join" aria-labelledby="joinTitle">
   <div class="join-card reveal">
-    <svg class="deco d-join" viewBox="0 0 300 140" aria-hidden="true"><use href="#deco-ripple"/></svg>
+    <span class="tape t1" aria-hidden="true"></span>
     <div class="join-text">
-      <p class="eyebrow">Work with us</p>
+      <p class="pageno">p. 09 &mdash; work with us</p>
       <!-- ✏️ EDIT: internship heading + text + the three small tags -->
-      <h2 id="joinTitle">Students wanted. <span class="grad">Experience included.</span></h2>
+      <h2 id="joinTitle">Students wanted. <span class="red">Experience included.</span></h2>
       <p>We're looking for interns, any year, any college. Can't tell a beam from a column yet? Perfect. That's exactly what we're here for.</p>
       <ul class="chips"><li>Any year</li><li>Architecture · Interiors · Construction</li><li>Real projects, real feedback</li></ul>
     </div>
     <div class="join-cta">
+      <span class="fig kid" data-say="can I join?" aria-hidden="true"><svg viewBox="0 0 40 100"><use href="#fig-kid"/></svg></span>
       <p>Say hi on WhatsApp with your CV or portfolio. Chai optional, curiosity mandatory.</p>
       <a class="btn btn-solid" href="https://wa.me/918884942593?text=Hi%20House%20of%20Geosmin!%20%F0%9F%91%8B%20I%27m%20a%20student%20and%20I%27d%20love%20to%20intern%20with%20you.%0A%0AName%3A%0ACollege%20%26%20year%3A%0AInterested%20in%20(architecture%20%2F%20interiors%20%2F%20construction)%3A%0APortfolio%20or%20CV%3A%20(I%27ll%20attach%20it%20here)" target="_blank" rel="noopener">Apply on WhatsApp <span class="arr" aria-hidden="true">&rarr;</span></a>
     </div>
   </div>
+  <span class="fig umbrella" data-say="see you soon" aria-hidden="true"><svg viewBox="0 0 50 100"><use href="#fig-umbrella"/></svg></span>
 </section>
 
 </main>
 
+<!-- The ladder: a sketched person climbs it as you scroll (laptops and desktops) -->
+<div class="ladder" id="ladder" aria-hidden="true">
+  <button type="button" class="climber" id="climber" aria-label="Back to the top of the page" tabindex="-1">
+    <svg viewBox="0 0 50 90"><g class="pen">
+      <path d="M17 11 Q25 -1 33 11 Z" fill="url(#hatch-red)"/>
+      <circle cx="25" cy="14" r="6"/>
+      <path d="M17 23 Q25 19 33 23 L34 52 Q25 55 16 52 Z" fill="url(#hatch-red)"/>
+      <path class="arm-l" d="M18 25 L9 9"/><path class="arm-r" d="M32 25 L41 13"/>
+      <path class="leg-l" d="M20 52 L14 70 L18 86"/><path class="leg-r" d="M30 52 L36 66 L32 82"/>
+    </g></svg>
+    <span class="talk" id="climberSay"></span>
+  </button>
+</div>
+
+<!-- The kid's kite: flies up by "Let's talk about your home", its string runs down to the footer -->
+<svg class="kite-string" id="kiteString" aria-hidden="true"><path/></svg>
+<button type="button" class="kite" id="kite" aria-hidden="true" tabindex="-1" data-say="wheee!">
+  <svg viewBox="0 0 60 110"><g stroke="#2f2a26" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 2 L54 30 L30 66 L6 30 Z" fill="#a31508"/>
+    <path d="M30 2 L30 66 M6 30 L54 30" fill="none" stroke="#f6e9dc" stroke-width="1.2"/>
+    <path d="M30 2 L54 30 L30 30 Z" fill="#ea461a"/><path d="M30 30 L6 30 L30 66 Z" fill="#780403"/>
+    <path class="tail" d="M30 66 q-8 8 0 14 q8 6 0 14 q-8 6 0 14" fill="none"/>
+    <path d="M24 76 l6 4 l6 -4 M24 90 l6 4 l6 -4" fill="#f2c94c"/>
+  </g></svg>
+</button>
+
 <!-- ============ FOOTER (in the logo's colours) ============ -->
 <footer>
-  <svg class="deco d-foot" viewBox="0 0 200 200" aria-hidden="true"><use href="#deco-arcs"/></svg>
+  <div class="foot-scene" aria-hidden="true">
+    <svg class="street" viewBox="0 0 1440 170" preserveAspectRatio="xMinYMax slice">
+      <defs>
+        <pattern id="streetHatch" width="10" height="12" patternUnits="userSpaceOnUse"><path d="M0 12 L8 0" stroke="#f6e9dc" stroke-width="1.2" opacity=".55"/></pattern>
+        <pattern id="awning" width="16" height="30" patternUnits="userSpaceOnUse"><rect width="8" height="30" fill="rgba(246,233,220,.32)"/></pattern>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g fill="none" stroke="#f6e9dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <!-- shrubs at the kite kid's corner -->
+        <path d="M40 150 q4 -16 14 -12 q6 -12 16 -2 q10 -6 12 14" fill="rgba(244,205,110,.35)"/>
+        <!-- house with a gable roof -->
+        <path d="M232 150 V92 L330 42 L428 92 V150"/><path d="M222 97 L330 38 L438 97"/>
+        <rect x="314" y="112" width="32" height="38"/><rect x="252" y="102" width="34" height="26" fill="rgba(255,214,120,.35)"/><path d="M269 102 v26 M252 115 h34"/>
+        <rect x="374" y="102" width="34" height="26" fill="rgba(255,214,120,.35)"/><path d="M391 102 v26 M374 115 h34"/>
+        <path d="M440 150 q4 -18 16 -12 q8 -10 16 4 q6 2 6 8" fill="rgba(244,205,110,.35)"/>
+        <!-- tree -->
+        <path d="M520 150 Q522 118 518 84 M519 112 q-12 -8 -18 -18 M520 100 q12 -6 18 -16"/>
+        <path d="M520 92 Q480 96 482 70 Q470 44 496 34 Q500 10 526 14 Q552 6 560 30 Q580 46 566 68 Q566 94 520 92 Z" fill="rgba(244,205,110,.32)"/>
+        <path d="M500 54 q6 -5 12 0 M530 40 q6 -5 12 0 M536 70 q6 -5 12 0"/>
+        <!-- lamp posts with the bunting strung between them -->
+        <path d="M600 150 V40 M596 40 h8"/><path d="M990 150 V34 M986 34 h8"/>
+        <path id="bunt" d="M600 44 Q790 96 990 38"/>
+        <!-- the little stall -->
+        <path d="M652 150 V98 M768 150 V98"/>
+        <path d="M636 98 L656 72 H764 L784 98 Z" fill="url(#awning)"/>
+        <path d="M636 98 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0"/>
+        <rect x="660" y="122" width="100" height="28" fill="rgba(244,205,110,.55)"/>
+        <path d="M676 122 v-8 h12 v8 M704 122 v-10 h10 v10 M730 122 v-6 h14 v6"/>
+        <!-- small arches along the kerb -->
+        <path d="M822 150 V136 a7 7 0 0 1 14 0 V150 M852 150 V136 a7 7 0 0 1 14 0 V150 M1014 150 V136 a7 7 0 0 1 14 0 V150"/>
+        <path d="M880 150 q4 -14 12 -10 q6 -8 12 4" fill="rgba(244,205,110,.35)"/>
+        <!-- houses on the right -->
+        <path d="M1052 150 V78 L1160 56 L1252 68 V150"/><rect x="1076" y="96" width="26" height="30"/><rect x="1124" y="96" width="26" height="30" fill="rgba(255,214,120,.35)"/><rect x="1196" y="98" width="30" height="52"/>
+        <path d="M1272 150 q4 -16 14 -10 q8 -10 14 6" fill="rgba(244,205,110,.35)"/>
+        <path d="M1300 150 V94 L1372 46 L1444 82"/><rect x="1330" y="104" width="28" height="26" fill="rgba(255,214,120,.35)"/><path d="M1344 104 v26"/><rect x="1390" y="108" width="26" height="42"/>
+        <!-- street line and paving -->
+        <path d="M0 150 H1440" stroke-width="2"/>
+      </g>
+      <rect x="0" y="152" width="1440" height="12" fill="url(#streetHatch)"/>
+      <g class="bunting">
+        <circle cx="640" cy="54" r="16" fill="url(#glow)"/><circle cx="790" cy="68" r="18" fill="url(#glow)"/><circle cx="940" cy="52" r="16" fill="url(#glow)"/>
+        <circle cx="600" cy="40" r="14" fill="url(#glow)"/><circle cx="990" cy="34" r="14" fill="url(#glow)"/>
+      </g>
+      <g class="flags" stroke="#f6e9dc" stroke-width="1" stroke-linejoin="round"></g>
+    </svg>
+    <span class="fig walker fw1" data-say="evening walk!"><svg viewBox="0 0 40 100"><use href="#fig-walk"/></svg></span>
+    <span class="fig walker fw2" data-say="smell that? geosmin!"><svg viewBox="0 0 40 100"><use href="#fig-woman"/></svg></span>
+    <span class="fig kitekid" id="kiteKid" data-say="my kite is up at Let's talk!"><svg viewBox="0 0 40 100"><g class="pen">
+      <circle cx="20" cy="40" r="7"/>
+      <path d="M14 48 Q20 45 26 48 L27 72 Q20 74 13 72 Z" fill="url(#hatch-red)"/>
+      <path d="M14 50 Q8 58 7 64 M26 50 L33 38"/>
+      <path d="M17 72 L15 95 M23 72 L26 95"/>
+    </g></svg></span>
+    <span class="fig walker fw4" data-say="woof!"><svg viewBox="0 0 50 40"><use href="#fig-dog"/></svg></span>
+  </div>
   <span class="fmark"><svg class="mark" viewBox="0 300 1240 1180" aria-hidden="true"><use href="#logo-art"/></svg></span>
   <!-- ✏️ EDIT: footer quote -->
   <p class="fquote">Leave People and Places better than you found them.</p>
